@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SuperShop ERP — Smart Retail Management System | Proposal & User Guide</title>
+<style>
+  /* ---------- Reset & Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                 "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", Arial, sans-serif;
+    color: #1f2937;
+    background: #f3f4f9;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="bn"] body { line-height: 1.8; letter-spacing: 0.1px; font-size: 16px; }
+  /* Bangla — bump sidebar nav typography */
+  html[lang="bn"] .nav-group-toggle { font-size: 14px; letter-spacing: 0.6px; padding: 16px 22px; }
+  html[lang="bn"] .nav-list a       { font-size: 15.5px; padding: 11px 22px 11px 30px; line-height: 1.55; }
+  html[lang="bn"] .brand h1         { font-size: 19px; }
+  html[lang="bn"] .brand .tag       { font-size: 12px; letter-spacing: 0.4px; }
+  html[lang="bn"] .lang-switch-label{ font-size: 12px; }
+  html[lang="bn"] .lang-select      { font-size: 14.5px; padding: 9px 14px; padding-right: 32px; }
+  /* Bangla — bump main content typography */
+  html[lang="bn"] .hero h2          { font-size: 40px; line-height: 1.25; }
+  html[lang="bn"] .hero p           { font-size: 18px; line-height: 1.7; }
+  html[lang="bn"] .hero-eyebrow     { font-size: 13px; }
+  html[lang="bn"] .stat-num         { font-size: 24px; }
+  html[lang="bn"] .stat-lbl         { font-size: 13px; }
+  html[lang="bn"] .section-title h3 { font-size: 22px; }
+  html[lang="bn"] .module-title     { font-size: 19px; }
+  html[lang="bn"] .module-sub       { font-size: 14.5px; }
+  html[lang="bn"] .module-body .lead{ font-size: 16px; line-height: 1.75; }
+  html[lang="bn"] .features li      { font-size: 15px; line-height: 1.65; }
+  html[lang="bn"] .pricing h3       { font-size: 32px; }
+  html[lang="bn"] .pricing p.lead   { font-size: 16px; line-height: 1.8; }
+  html[lang="bn"] .pricing-eyebrow  { font-size: 12.5px; }
+  html[lang="bn"] .price-list li    { font-size: 15px; }
+  html[lang="bn"] .price-cta        { font-size: 15.5px; padding: 14px 32px; }
+  html[lang="bn"] .modal-head h4    { font-size: 24px; }
+  html[lang="bn"] .modal-head p     { font-size: 14.5px; }
+  html[lang="bn"] .contact-detail .label { font-size: 12.5px; }
+  html[lang="bn"] .contact-detail .value { font-size: 16.5px; }
+  html[lang="bn"] .modal-foot       { font-size: 14px; }
+  html[lang="bn"] .mg-section-title { font-size: 13px; }
+  html[lang="bn"] .mg-item          { font-size: 14.5px; padding: 11px 13px; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+
+  /* ---------- Layout ---------- */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ---------- Language Switcher ---------- */
+  .lang-switch {
+    padding: 14px 18px;
+    background: rgba(0,0,0,0.25);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lang-switch-label {
+    font-size: 10.5px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .lang-select {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 30px;
+  }
+  .lang-select:hover { background-color: rgba(255,255,255,0.12); border-color: rgba(147,197,253,0.4); }
+  .lang-select option { background: #131b3a; color: #e2e8f0; }
+
+  /* ---------- Hero stat clickable ---------- */
+  .stat.clickable { cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+  .stat.clickable:hover { transform: translateY(-3px); background: rgba(255,255,255,0.18); }
+  .stat.clickable::after {
+    content: "↗";
+    margin-left: auto;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ---------- Modules Grid Modal ---------- */
+  .modules-modal { max-width: 760px; }
+  .modules-modal .modal-head {
+    background: linear-gradient(135deg, #0b1228, #2563eb 60%, #06b6d4);
+    padding: 28px 30px 24px;
+    text-align: left;
+  }
+  .modules-modal .modal-head h4 { font-size: 22px; }
+  .modules-modal .modal-head p { font-size: 13.5px; }
+  .modules-modal .modal-body { max-height: 70vh; overflow-y: auto; padding: 24px 28px 28px; }
+  .modules-modal .modal-body::-webkit-scrollbar { width: 6px; }
+  .modules-modal .modal-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+  .mg-section { margin-bottom: 22px; }
+  .mg-section:last-child { margin-bottom: 0; }
+  .mg-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6366f1;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e0e7ff;
+  }
+  .mg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 14px;
+  }
+  .mg-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 9px;
+    font-size: 13.5px;
+    color: #0f172a;
+    font-weight: 500;
+    transition: all 0.18s ease;
+  }
+  .mg-item:hover {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border-color: #c7d2fe;
+    transform: translateX(3px);
+  }
+  .mg-item .mg-icon {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .mg-item:nth-child(2n) .mg-icon { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    width: 300px;
+    background: linear-gradient(180deg, #0b1228 0%, #131b3a 100%);
+    color: #e2e8f0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    box-shadow: 2px 0 24px rgba(0,0,0,0.12);
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: #2c3457; border-radius: 4px; }
+
+  .brand {
+    padding: 24px 22px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(168,85,247,0.1));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: #fff;
+  }
+  .brand .tag {
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .nav { padding: 12px 0 30px; }
+  .nav-group { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .nav-group-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .nav-group-toggle:hover { color: #e2e8f0; background: rgba(255,255,255,0.03); }
+  .nav-group-toggle .group-left { display: flex; align-items: center; gap: 10px; }
+  .nav-group-toggle .chevron {
+    transition: transform 0.3s ease;
+    color: #64748b;
+  }
+  .nav-group.open .nav-group-toggle .chevron { transform: rotate(180deg); color: #93c5fd; }
+  .nav-group.open .nav-group-toggle { color: #f1f5f9; }
+
+  .nav-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .nav-group.open .nav-list { max-height: 1000px; }
+
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 22px 9px 30px;
+    color: #cbd5e1;
+    font-size: 13.5px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+  }
+  .nav-list a:hover {
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+  }
+  .nav-list a.active {
+    background: linear-gradient(90deg, rgba(59,130,246,0.2), transparent);
+    color: #fff;
+    border-left-color: #3b82f6;
+    font-weight: 600;
+  }
+  .nav-list a .icon {
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+  }
+  .nav-list a:hover .icon, .nav-list a.active .icon { color: #60a5fa; }
+
+  /* ---------- Main ---------- */
+  .main {
+    flex: 1;
+    max-width: calc(100% - 300px);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 50px 40px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 45%, #06b6d4 100%);
+    color: #fff;
+    padding: 70px 50px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 350px; height: 350px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .hero h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.6px;
+  }
+  .hero p {
+    font-size: 17px;
+    max-width: 740px;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin-top: 32px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.10);
+    padding: 18px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-icon {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-num { font-size: 22px; font-weight: 800; line-height: 1; }
+  .stat-lbl { font-size: 11.5px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+
+  /* ---------- Module Accordion Cards ---------- */
+  section { scroll-margin-top: 12px; }
+  .module {
+    background: #fff;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(15,23,42,0.04);
+    border: 1px solid #eef0f6;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .module:hover {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 10px 30px rgba(15,23,42,0.08);
+  }
+  .module-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 28px;
+    background: #fff;
+    text-align: left;
+    transition: background 0.2s ease;
+  }
+  .module-header:hover { background: #f9fafc; }
+  .module.open .module-header {
+    background: linear-gradient(135deg, #f0f7ff, #eef2ff);
+    border-bottom: 1px solid #e0e7ff;
+  }
+  .module-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.25);
+  }
+  .icon-1 { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .icon-2 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+  .icon-3 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+  .icon-4 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .icon-5 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+  .icon-6 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+  .icon-7 { background: linear-gradient(135deg, #14b8a6, #22c55e); }
+  .icon-8 { background: linear-gradient(135deg, #f97316, #f59e0b); }
+
+  .module-title-wrap { flex: 1; min-width: 0; }
+  .module-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+    margin-bottom: 3px;
+  }
+  .module-sub {
+    font-size: 13.5px;
+    color: #64748b;
+  }
+  .module-toggle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #6366f1;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease, background 0.2s ease;
+    flex-shrink: 0;
+  }
+  .module.open .module-toggle {
+    transform: rotate(180deg);
+    background: #6366f1;
+    color: #fff;
+  }
+
+  .module-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+  .module.open .module-body { max-height: 1500px; }
+
+  .module-body-inner { padding: 26px 28px 30px; }
+  .module-body .lead {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 22px;
+    padding-left: 16px;
+    border-left: 3px solid #c7d2fe;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px 24px;
+  }
+  .features li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .features li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px;
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    border-radius: 50%;
+  }
+  .features li::after {
+    content: "";
+    position: absolute;
+    left: 6px; top: 10px;
+    width: 4px; height: 8px;
+    border: solid #16a34a;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Section group title ---------- */
+  .section-title {
+    margin: 36px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .section-title .line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #c7d2fe, transparent);
+    border-radius: 2px;
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing {
+    background: linear-gradient(135deg, #0b1228 0%, #1e3a8a 60%, #6d28d9 100%);
+    color: #fff;
+    padding: 50px 44px;
+    border-radius: 16px;
+    margin-top: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(168,85,247,0.4), transparent);
+    border-radius: 50%;
+  }
+  .pricing::after {
+    content: "";
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(59,130,246,0.3), transparent);
+    border-radius: 50%;
+  }
+  .pricing-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(34,197,94,0.2);
+    color: #86efac;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .pricing h3 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.4px;
+    position: relative;
+    z-index: 1;
+  }
+  .pricing p.lead {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+    max-width: 720px;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+  }
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .price-list { font-size: 14px; }
+  .price-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.92);
+  }
+  .price-list li:last-child { border-bottom: none; }
+  .price-list .check {
+    width: 20px; height: 20px;
+    background: rgba(34,197,94,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #86efac;
+    flex-shrink: 0;
+  }
+  .price-list .label { flex: 1; }
+  .price-list .val { color: #cbd5e1; font-weight: 500; font-size: 12.5px; }
+
+  .price-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .price-strike {
+    color: #fca5a5;
+    text-decoration: line-through;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .price-amount {
+    font-size: 50px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .price-currency {
+    font-size: 17px;
+    color: #fbbf24;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .price-note { color: rgba(255,255,255,0.75); font-size: 12.5px; margin-top: 10px; }
+  .price-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 20px rgba(34,197,94,0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .price-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(34,197,94,0.55); }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 14, 32, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-head {
+    background: linear-gradient(135deg, #2563eb, #6d28d9);
+    color: #fff;
+    padding: 30px 30px 26px;
+    text-align: center;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+
+  .modal-head .check-circle {
+    width: 60px; height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  .modal-head h4 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .modal-head p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .modal-body { padding: 26px 30px 30px; }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+  }
+  .contact-card:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    transform: translateX(4px);
+  }
+  .contact-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .contact-icon.phone { background: linear-gradient(135deg, #22c55e, #16a34a); }
+  .contact-icon.mail  { background: linear-gradient(135deg, #3b82f6, #6d28d9); }
+  .contact-detail .label {
+    font-size: 11.5px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+  }
+  .contact-detail .value {
+    font-size: 15.5px;
+    color: #0f172a;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .modal-foot {
+    text-align: center;
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 13px;
+  }
+  .modal-foot strong { color: #6d28d9; }
+
+  /* ---------- Special Offer Popup ---------- */
+  .offer-modal {
+    max-width: 520px;
+    border-radius: 22px;
+    overflow: visible;
+  }
+  .offer-modal .modal-head {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%);
+    padding: 50px 30px 32px;
+    text-align: center;
+    border-radius: 22px 22px 0 0;
+    overflow: hidden;
+  }
+  .offer-modal .modal-head::before {
+    content: "";
+    position: absolute;
+    top: -60px; left: 50%;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .offer-badge {
+    position: absolute;
+    top: -16px; left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    box-shadow: 0 8px 24px rgba(245,158,11,0.5);
+    text-transform: uppercase;
+    z-index: 2;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+    50%      { transform: translateX(-50%) rotate(3deg); }
+  }
+  .offer-gift {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.22);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+  }
+  .offer-modal h4 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+  }
+  .offer-modal .offer-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.95);
+    position: relative;
+    z-index: 1;
+  }
+  .offer-body { padding: 28px 32px 32px; }
+  .offer-deal {
+    text-align: center;
+    padding: 18px 18px 22px;
+    background: linear-gradient(135deg, #fff7ed, #fef3c7);
+    border: 2px dashed #fbbf24;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+  .offer-deal-amount {
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ef4444, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .offer-deal-label {
+    font-size: 13.5px;
+    color: #92400e;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  .offer-perks {
+    margin-bottom: 22px;
+  }
+  .offer-perks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: 14.5px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .offer-perks li .perk-check {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .offer-cta-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .offer-cta-primary {
+    flex: 1;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #ef4444, #ec4899);
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 20px rgba(236,72,153,0.4);
+    transition: transform 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .offer-cta-primary:hover { transform: translateY(-2px); }
+  .offer-cta-skip {
+    padding: 13px 18px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.18s ease;
+  }
+  .offer-cta-skip:hover { background: #e2e8f0; }
+  .offer-timer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: #64748b;
+  }
+  .offer-timer strong { color: #ef4444; }
+  html[lang="bn"] .offer-modal h4         { font-size: 28px; }
+  html[lang="bn"] .offer-modal .offer-sub { font-size: 16px; }
+  html[lang="bn"] .offer-deal-amount      { font-size: 36px; }
+  html[lang="bn"] .offer-perks li         { font-size: 15.5px; }
+  html[lang="bn"] .offer-cta-primary      { font-size: 15.5px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    text-align: center;
+    padding: 36px 30px;
+    color: #64748b;
+    font-size: 13px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+    margin-top: 24px;
+  }
+  footer strong { color: #0f172a; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .layout { flex-direction: column; }
+    .sidebar { position: static; width: 100%; height: auto; max-height: none; }
+    .main { max-width: 100%; }
+    .container { padding: 30px 20px; }
+    .hero { padding: 50px 20px 60px; }
+    .hero h2 { font-size: 28px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .module-header { padding: 18px 20px; }
+    .module-body-inner { padding: 22px 20px 26px; }
+    .module-icon { width: 44px; height: 44px; }
+    .module-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== SVG ICON DEFINITIONS ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.85-.85.86-2.18.05-3.05a2.16 2.16 0 0 0-3.05.05Z"/>
+      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/>
+      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    </symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M22 11l-3-3M22 11l-3 3M22 11h-7"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/>
+    </symbol>
+    <symbol id="i-address" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      <circle cx="12" cy="9" r="2"/><path d="M9 14h6"/>
+    </symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 5v14M7 5v14M11 5v10M15 5v14M19 5v14M3 19h16"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+      <line x1="3" y1="20" x2="21" y2="20"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+      <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23"/>
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+      <line x1="7" y1="7" x2="7.01" y2="7"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+      <polyline points="22,6 12,13 2,6"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+    </symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 2V2L4 2z"/>
+      <path d="M8 7h8M8 11h8M8 15h5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="layout">
+
+  <!-- ============== SIDEBAR (ACCORDION) ============== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="22" height="22"><use href="#i-spark"/></svg>
+      </div>
+      <div>
+        <h1 data-en="SuperShop ERP" data-bn="সুপারশপ ইআরপি">SuperShop ERP</h1>
+        <div class="tag" data-en="Smart Retail Solution" data-bn="স্মার্ট রিটেইল সলিউশন">Smart Retail Solution</div>
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <span class="lang-switch-label" data-en="Language" data-bn="ভাষা">Language</span>
+      <select class="lang-select" id="langSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="bn">বাংলা</option>
+      </select>
+    </div>
+
+    <nav class="nav" id="nav">
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-rocket"/></svg> <span data-en="Getting Started" data-bn="শুরু করুন">Getting Started</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#overview"><svg class="icon" width="14" height="14"><use href="#i-info"/></svg> <span data-en="Executive Overview" data-bn="এক নজরে সারসংক্ষেপ">Executive Overview</span></a></li>
+          <li><a href="#login"><svg class="icon" width="14" height="14"><use href="#i-lock"/></svg> <span data-en="Secure Login &amp; Multi-Branch" data-bn="সিকিউর লগইন ও মাল্টি-ব্রাঞ্চ">Secure Login &amp; Multi-Branch</span></a></li>
+          <li><a href="#dashboard"><svg class="icon" width="14" height="14"><use href="#i-grid"/></svg> <span data-en="Smart Dashboard" data-bn="স্মার্ট ড্যাশবোর্ড">Smart Dashboard</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-cart"/></svg> <span data-en="Sales &amp; Customer" data-bn="বিক্রয় ও গ্রাহক">Sales &amp; Customer</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#sales"><svg class="icon" width="14" height="14"><use href="#i-cart"/></svg> <span data-en="POS &amp; Sales" data-bn="পিওএস ও বিক্রয়">POS &amp; Sales</span></a></li>
+          <li><a href="#sale-return"><svg class="icon" width="14" height="14"><use href="#i-refresh"/></svg> <span data-en="Sale Return" data-bn="বিক্রয় ফেরত">Sale Return</span></a></li>
+          <li><a href="#quotation"><svg class="icon" width="14" height="14"><use href="#i-file"/></svg> <span data-en="Quotation Entry" data-bn="কোটেশন এন্ট্রি">Quotation Entry</span></a></li>
+          <li><a href="#customer"><svg class="icon" width="14" height="14"><use href="#i-users"/></svg> <span data-en="Customer &amp; Loyalty" data-bn="গ্রাহক ও লয়্যালটি">Customer &amp; Loyalty</span></a></li>
+          <li><a href="#payment"><svg class="icon" width="14" height="14"><use href="#i-card"/></svg> <span data-en="Customer Payments" data-bn="গ্রাহক পেমেন্ট">Customer Payments</span></a></li>
+          <li><a href="#order"><svg class="icon" width="14" height="14"><use href="#i-clipboard"/></svg> <span data-en="Order Module" data-bn="অর্ডার মডিউল">Order Module</span></a></li>
+          <li><a href="#discount"><svg class="icon" width="14" height="14"><use href="#i-tag"/></svg> <span data-en="Discount &amp; Offer" data-bn="ছাড় ও অফার">Discount &amp; Offer</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-package"/></svg> <span data-en="Inventory &amp; Purchase" data-bn="ইনভেন্টরি ও ক্রয়">Inventory &amp; Purchase</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#purchase"><svg class="icon" width="14" height="14"><use href="#i-bag"/></svg> <span data-en="Purchase Module" data-bn="ক্রয় মডিউল">Purchase Module</span></a></li>
+          <li><a href="#supplier"><svg class="icon" width="14" height="14"><use href="#i-truck"/></svg> <span data-en="Supplier Management" data-bn="সাপ্লায়ার ম্যানেজমেন্ট">Supplier Management</span></a></li>
+          <li><a href="#stock"><svg class="icon" width="14" height="14"><use href="#i-package"/></svg> <span data-en="Stock &amp; Inventory" data-bn="স্টক ও ইনভেন্টরি">Stock &amp; Inventory</span></a></li>
+          <li><a href="#barcode"><svg class="icon" width="14" height="14"><use href="#i-barcode"/></svg> <span data-en="Barcode System" data-bn="বারকোড সিস্টেম">Barcode System</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-tools"/></svg> <span data-en="Operations" data-bn="অপারেশনস">Operations</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#servicing"><svg class="icon" width="14" height="14"><use href="#i-tools"/></svg> <span data-en="Service &amp; Warranty" data-bn="সার্ভিস ও ওয়ারেন্টি">Service &amp; Warranty</span></a></li>
+          <li><a href="#replace"><svg class="icon" width="14" height="14"><use href="#i-swap"/></svg> <span data-en="Product Replacement" data-bn="পণ্য পরিবর্তন">Product Replacement</span></a></li>
+          <li><a href="#address"><svg class="icon" width="14" height="14"><use href="#i-address"/></svg> <span data-en="Address Book" data-bn="ঠিকানা বই">Address Book</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-cash"/></svg> <span data-en="Finance" data-bn="অর্থ ব্যবস্থাপনা">Finance</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#accounts"><svg class="icon" width="14" height="14"><use href="#i-book"/></svg> <span data-en="Accounts Module" data-bn="হিসাব মডিউল">Accounts Module</span></a></li>
+          <li><a href="#expense"><svg class="icon" width="14" height="14"><use href="#i-receipt"/></svg> <span data-en="Expense Management" data-bn="ব্যয় ব্যবস্থাপনা">Expense Management</span></a></li>
+          <li><a href="#bank"><svg class="icon" width="14" height="14"><use href="#i-cash"/></svg> <span data-en="Bank &amp; Cash" data-bn="ব্যাংক ও নগদ">Bank &amp; Cash</span></a></li>
+          <li><a href="#hr"><svg class="icon" width="14" height="14"><use href="#i-people"/></svg> <span data-en="HR &amp; Payroll" data-bn="এইচআর ও পেরোল">HR &amp; Payroll</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-chart"/></svg> <span data-en="Reports &amp; Analytics" data-bn="রিপোর্ট ও অ্যানালিটিক্স">Reports &amp; Analytics</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#reports"><svg class="icon" width="14" height="14"><use href="#i-chart"/></svg> <span data-en="Reports Module" data-bn="রিপোর্ট মডিউল">Reports Module</span></a></li>
+          <li><a href="#analytics"><svg class="icon" width="14" height="14"><use href="#i-chart"/></svg> <span data-en="Business Analytics" data-bn="বিজনেস অ্যানালিটিক্স">Business Analytics</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-settings"/></svg> <span data-en="System &amp; Security" data-bn="সিস্টেম ও সিকিউরিটি">System &amp; Security</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#admin"><svg class="icon" width="14" height="14"><use href="#i-settings"/></svg> <span data-en="Administration" data-bn="প্রশাসন">Administration</span></a></li>
+          <li><a href="#users"><svg class="icon" width="14" height="14"><use href="#i-shield"/></svg> <span data-en="User Access Control" data-bn="ইউজার অ্যাক্সেস কন্ট্রোল">User Access Control</span></a></li>
+          <li><a href="#sms"><svg class="icon" width="14" height="14"><use href="#i-msg"/></svg> <span data-en="SMS Notifications" data-bn="এসএমএস নোটিফিকেশন">SMS Notifications</span></a></li>
+          <li><a href="#notifications"><svg class="icon" width="14" height="14"><use href="#i-bell"/></svg> <span data-en="Notification Center" data-bn="নোটিফিকেশন সেন্টার">Notification Center</span></a></li>
+          <li><a href="#backup"><svg class="icon" width="14" height="14"><use href="#i-database"/></svg> <span data-en="Backup &amp; Security" data-bn="ব্যাকআপ ও সিকিউরিটি">Backup &amp; Security</span></a></li>
+          <li><a href="#mobile"><svg class="icon" width="14" height="14"><use href="#i-globe"/></svg> <span data-en="Mobile-Ready Access" data-bn="মোবাইল রেডি অ্যাক্সেস">Mobile-Ready Access</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-toggle">
+          <span class="group-left"><svg width="14" height="14"><use href="#i-trophy"/></svg> <span data-en="Investment" data-bn="বিনিয়োগ">Investment</span></span>
+          <svg class="chevron" width="14" height="14"><use href="#i-chevron"/></svg>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#pricing"><svg class="icon" width="14" height="14"><use href="#i-star"/></svg> <span data-en="Pricing &amp; Package" data-bn="মূল্য ও প্যাকেজ">Pricing &amp; Package</span></a></li>
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="hero-eyebrow"><svg width="14" height="14"><use href="#i-zap"/></svg> <span data-en="Complete SuperShop ERP Solution" data-bn="সম্পূর্ণ সুপারশপ ইআরপি সলিউশন">Complete SuperShop ERP Solution</span></span>
+        <h2 data-en="Run Your Entire Supershop From One Powerful Platform" data-bn="এক শক্তিশালী প্ল্যাটফর্ম থেকে আপনার পুরো সুপারশপ পরিচালনা করুন">Run Your Entire Supershop From One Powerful Platform</h2>
+        <p data-en="A custom-built ERP system designed for supershops, grocery chains, and modern retail outlets — automating POS billing, inventory, expiry tracking, customer loyalty, accounts, and reports under one elegant dashboard. Faster checkouts, fewer stockouts, more profit." data-bn="সুপারশপ, গ্রোসারি চেইন এবং আধুনিক রিটেইল আউটলেটের জন্য বিশেষভাবে তৈরি একটি কাস্টম ইআরপি সিস্টেম — পিওএস বিলিং, ইনভেন্টরি, এক্সপায়ারি ট্র্যাকিং, গ্রাহক লয়্যালটি, হিসাব এবং রিপোর্ট সবকিছু এক সুন্দর ড্যাশবোর্ডে। দ্রুত চেকআউট, কম স্টকআউট, বেশি লাভ।">A custom-built ERP system designed for supershops, grocery chains, and modern retail outlets — automating POS billing, inventory, expiry tracking, customer loyalty, accounts, and reports under one elegant dashboard. Faster checkouts, fewer stockouts, more profit.</p>
+
+        <div class="hero-stats">
+          <div class="stat clickable" id="modulesStat" title="Click to view all modules">
+            <div class="stat-icon"><svg width="20" height="20"><use href="#i-grid"/></svg></div>
+            <div><div class="stat-num" data-en="25+" data-bn="২৫+">25+</div><div class="stat-lbl" data-en="Integrated Modules" data-bn="ইন্টিগ্রেটেড মডিউল">Integrated Modules</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><svg width="20" height="20"><use href="#i-zap"/></svg></div>
+            <div><div class="stat-num" data-en="Fast" data-bn="দ্রুত">Fast</div><div class="stat-lbl" data-en="POS Checkout" data-bn="পিওএস চেকআউট">POS Checkout</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><svg width="20" height="20"><use href="#i-globe"/></svg></div>
+            <div><div class="stat-num" data-en="Multi" data-bn="মাল্টি">Multi</div><div class="stat-lbl" data-en="Branch &amp; Counter" data-bn="ব্রাঞ্চ ও কাউন্টার">Branch &amp; Counter</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><svg width="20" height="20"><use href="#i-shield"/></svg></div>
+            <div><div class="stat-num" data-en="24/7" data-bn="২৪/৭">24/7</div><div class="stat-lbl" data-en="Cloud Access" data-bn="ক্লাউড অ্যাক্সেস">Cloud Access</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- ============== GETTING STARTED ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#6366f1"><use href="#i-rocket"/></svg><h3 data-en="Getting Started" data-bn="শুরু করুন">Getting Started</h3><div class="line"></div></div>
+
+      <section id="overview">
+        <div class="module open">
+          <button class="module-header">
+            <div class="module-icon icon-1"><svg width="24" height="24"><use href="#i-info"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Executive Overview" data-bn="এক নজরে সারসংক্ষেপ">Executive Overview</div>
+              <div class="module-sub" data-en="One unified platform for your entire business" data-bn="আপনার পুরো ব্যবসার জন্য একটি ইউনিফাইড প্ল্যাটফর্ম">One unified platform for your entire business</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Running a supershop means handling thousands of products, dozens of staff, and hundreds of customers every single day. Manual registers and disconnected software make it almost impossible to stay on top. This ERP replaces all of that with one unified platform — from a customer scanning items at the counter to the final daily closing report. Built specifically for supershops, it grows with you." data-bn="একটি সুপারশপ চালানো মানে প্রতিদিন হাজার হাজার পণ্য, কয়েক ডজন কর্মী এবং শত শত গ্রাহক সামলানো। ম্যানুয়াল রেজিস্টার আর বিচ্ছিন্ন সফটওয়্যার দিয়ে সব কিছু নিয়ন্ত্রণে রাখা প্রায় অসম্ভব। এই ইআরপি সব কিছু এক প্ল্যাটফর্মে নিয়ে আসে — কাউন্টারে গ্রাহকের পণ্য স্ক্যান থেকে দিন শেষের ক্লোজিং রিপোর্ট পর্যন্ত। সুপারশপের জন্য বিশেষভাবে তৈরি, যা আপনার ব্যবসার সাথে সাথে বাড়বে।">Running a supershop means handling thousands of products, dozens of staff, and hundreds of customers every single day. Manual registers and disconnected software make it almost impossible to stay on top. This ERP replaces all of that with one unified platform — from a customer scanning items at the counter to the final daily closing report. Built specifically for supershops, it grows with you.</p>
+            <ul class="features">
+              <li data-en="Lightning-fast POS billing with barcode scanning" data-bn="বারকোড স্ক্যানিং সহ অতি দ্রুত পিওএস বিলিং">Lightning-fast POS billing with barcode scanning</li>
+              <li data-en="Real-time stock &amp; expiry-date tracking" data-bn="রিয়েল-টাইম স্টক ও মেয়াদ উত্তীর্ণের তারিখ ট্র্যাকিং">Real-time stock &amp; expiry-date tracking</li>
+              <li data-en="Multi-branch &amp; multi-counter ready" data-bn="মাল্টি-ব্রাঞ্চ ও মাল্টি-কাউন্টার রেডি">Multi-branch &amp; multi-counter ready</li>
+              <li data-en="Reduces manual work by up to 70%" data-bn="ম্যানুয়াল কাজ ৭০% পর্যন্ত কমায়">Reduces manual work by up to 70%</li>
+              <li data-en="Automated SMS, invoicing, and loyalty workflows" data-bn="স্বয়ংক্রিয় এসএমএস, ইনভয়েসিং এবং লয়্যালটি ওয়ার্কফ্লো">Automated SMS, invoicing, and loyalty workflows</li>
+              <li data-en="Lifetime ownership — no monthly subscription fees" data-bn="আজীবন মালিকানা — কোনো মাসিক সাবস্ক্রিপশন ফি নেই">Lifetime ownership — no monthly subscription fees</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="login">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-2"><svg width="22" height="22"><use href="#i-lock"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Secure Login &amp; Multi-Branch Access" data-bn="সিকিউর লগইন ও মাল্টি-ব্রাঞ্চ অ্যাক্সেস">Secure Login &amp; Multi-Branch Access</div>
+              <div class="module-sub" data-en="Bank-grade authentication for your team" data-bn="আপনার টিমের জন্য ব্যাংক-গ্রেড অথেন্টিকেশন">Bank-grade authentication for your team</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Your business data is one of your most valuable assets — we treat it that way. Every staff member gets their own secure login with role-based permissions, and owners can switch between branches with a single click." data-bn="আপনার ব্যবসার তথ্য আপনার সবচেয়ে মূল্যবান সম্পদের একটি — আমরা সেভাবেই এটিকে রক্ষা করি। প্রতিটি কর্মী রোল-ভিত্তিক অনুমতি সহ নিজস্ব সিকিউর লগইন পান, এবং মালিক এক ক্লিকেই যেকোনো শাখার মধ্যে যেতে পারেন।">Your business data is one of your most valuable assets — we treat it that way. Every staff member gets their own secure login with role-based permissions, and owners can switch between branches with a single click.</p>
+            <ul class="features">
+              <li data-en="Username and password with encrypted storage" data-bn="এনক্রিপ্টেড স্টোরেজ সহ ইউজারনেম ও পাসওয়ার্ড">Username and password with encrypted storage</li>
+              <li data-en="Forgot-password recovery via email" data-bn="ইমেইলের মাধ্যমে পাসওয়ার্ড রিকভারি">Forgot-password recovery via email</li>
+              <li data-en="Branch access selector — view any outlet instantly" data-bn="ব্রাঞ্চ অ্যাক্সেস সিলেক্টর — যেকোনো আউটলেট তাৎক্ষণিক দেখুন">Branch access selector — view any outlet instantly</li>
+              <li data-en="Multiple themes (Dark, Blur, Light)" data-bn="একাধিক থিম (ডার্ক, ব্লার, লাইট)">Multiple themes (Dark, Blur, Light)</li>
+              <li data-en="Optional social login (Facebook, Google, Twitter)" data-bn="ঐচ্ছিক সোশ্যাল লগইন (ফেসবুক, গুগল, টুইটার)">Optional social login (Facebook, Google, Twitter)</li>
+              <li data-en="&quot;Remember Me&quot; for trusted devices" data-bn="বিশ্বস্ত ডিভাইসের জন্য &quot;Remember Me&quot;">"Remember Me" for trusted devices</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="dashboard">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-3"><svg width="22" height="22"><use href="#i-grid"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Smart Dashboard" data-bn="স্মার্ট ড্যাশবোর্ড">Smart Dashboard</div>
+              <div class="module-sub" data-en="Your entire business at a glance" data-bn="এক নজরে আপনার পুরো ব্যবসা">Your entire business at a glance</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="The moment you log in, you see exactly what matters — sales, purchases, accounts, HR, stock, and orders all at a glance. No more digging through reports to know how your business is doing today." data-bn="লগইন করার সাথে সাথেই আপনি যা গুরুত্বপূর্ণ তা দেখতে পান — বিক্রয়, ক্রয়, হিসাব, এইচআর, স্টক এবং অর্ডার এক নজরে। আজকে ব্যবসা কেমন চলছে জানতে আর রিপোর্ট ঘাঁটাঘাঁটি করতে হবে না।">The moment you log in, you see exactly what matters — sales, purchases, accounts, HR, stock, and orders all at a glance. No more digging through reports to know how your business is doing today.</p>
+            <ul class="features">
+              <li data-en="Quick-action tiles to every major module" data-bn="প্রতিটি মূল মডিউলের জন্য কুইক-অ্যাকশন টাইল">Quick-action tiles to every major module</li>
+              <li data-en="Live date, time, and active branch indicator" data-bn="লাইভ তারিখ, সময় এবং সক্রিয় ব্রাঞ্চ ইন্ডিকেটর">Live date, time, and active branch indicator</li>
+              <li data-en="Personalised welcome and notification center" data-bn="ব্যক্তিগতকৃত স্বাগত ও নোটিফিকেশন সেন্টার">Personalised welcome and notification center</li>
+              <li data-en="Notifications, messages, and alerts in one place" data-bn="নোটিফিকেশন, মেসেজ এবং অ্যালার্ট এক জায়গায়">Notifications, messages, and alerts in one place</li>
+              <li data-en="Collapsible sidebar for distraction-free work" data-bn="মনোযোগী কাজের জন্য কোলাপসিবল সাইডবার">Collapsible sidebar for distraction-free work</li>
+              <li data-en="One-click logout with secure session handling" data-bn="সিকিউর সেশন হ্যান্ডলিং সহ এক-ক্লিক লগআউট">One-click logout with secure session handling</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== SALES & CUSTOMER ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#3b82f6"><use href="#i-cart"/></svg><h3 data-en="Sales &amp; Customer" data-bn="বিক্রয় ও গ্রাহক">Sales &amp; Customer</h3><div class="line"></div></div>
+
+      <section id="sales">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-1"><svg width="22" height="22"><use href="#i-cart"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="POS &amp; Sales Module" data-bn="পিওএস ও সেলস মডিউল">POS &amp; Sales Module</div>
+              <div class="module-sub" data-en="Lightning-fast counter billing for supershops" data-bn="সুপারশপের জন্য অতি দ্রুত কাউন্টার বিলিং">Lightning-fast counter billing for supershops</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="The POS is the heartbeat of your supershop — fast, accurate, and built so even new cashiers can clear a long queue without confusion. Just scan, total, take payment, print." data-bn="পিওএস হলো আপনার সুপারশপের প্রাণ — দ্রুত, নির্ভুল, এবং এমনভাবে তৈরি যে নতুন ক্যাশিয়ারও কোনো বিভ্রান্তি ছাড়াই দীর্ঘ লাইন সামলাতে পারবেন। শুধু স্ক্যান করুন, টোটাল করুন, পেমেন্ট নিন, প্রিন্ট করুন।">The POS is the heartbeat of your supershop — fast, accurate, and built so even new cashiers can clear a long queue without confusion. Just scan, total, take payment, print.</p>
+            <ul class="features">
+              <li data-en="Barcode-scan billing with auto-product lookup" data-bn="অটো-পণ্য লুকআপ সহ বারকোড-স্ক্যান বিলিং">Barcode-scan billing with auto-product lookup</li>
+              <li data-en="Auto-generated invoice numbers (e.g. INV-23567)" data-bn="স্বয়ংক্রিয় ইনভয়েস নম্বর (যেমন INV-23567)">Auto-generated invoice numbers (e.g. INV-23567)</li>
+              <li data-en="Walk-in or registered customer support" data-bn="ওয়াক-ইন বা রেজিস্টার্ড গ্রাহক উভয়ের জন্যই">Walk-in or registered customer support</li>
+              <li data-en="Live product picker with category, ID, name, qty, rate" data-bn="ক্যাটাগরি, আইডি, নাম, পরিমাণ, রেট সহ লাইভ পণ্য পিকার">Live product picker with category, ID, name, qty, rate</li>
+              <li data-en="Cart workflow with running totals &amp; quick edit" data-bn="রানিং টোটাল ও দ্রুত এডিট সহ কার্ট ওয়ার্কফ্লো">Cart workflow with running totals &amp; quick edit</li>
+              <li data-en="Auto VAT, discount, round-off, grand total" data-bn="স্বয়ংক্রিয় ভ্যাট, ছাড়, রাউন্ড-অফ, গ্র্যান্ড টোটাল">Auto VAT, discount, round-off, grand total</li>
+              <li data-en="Track Paid, Previous Due, and Due remaining" data-bn="প্রদত্ত, পূর্বের বকেয়া এবং অবশিষ্ট বকেয়া ট্র্যাক">Track Paid, Previous Due, and Due remaining</li>
+              <li data-en="Multiple payments — Cash, bKash, Nagad, Card, Bank" data-bn="একাধিক পেমেন্ট — ক্যাশ, বিকাশ, নগদ, কার্ড, ব্যাংক">Multiple payments — Cash, bKash, Nagad, Card, Bank</li>
+              <li data-en="Print thermal receipt &amp; optional SMS to customer" data-bn="থার্মাল রিসিট প্রিন্ট ও গ্রাহককে ঐচ্ছিক এসএমএস">Print thermal receipt &amp; optional SMS to customer</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="sale-return">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-4"><svg width="22" height="22"><use href="#i-refresh"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Sale Return Management" data-bn="সেল রিটার্ন ম্যানেজমেন্ট">Sale Return Management</div>
+              <div class="module-sub" data-en="Effortless returns without disturbing accounts" data-bn="হিসাব ঠিক রেখে সহজেই পণ্য ফেরত">Effortless returns without disturbing accounts</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Returns happen — handle them in seconds. Pull up any past invoice, mark the returned items, and the system automatically updates stock, customer ledger, and sales reports." data-bn="পণ্য ফেরত আসা স্বাভাবিক — কয়েক সেকেন্ডেই সামলান। যেকোনো পুরোনো ইনভয়েস বের করুন, ফেরত দেওয়া পণ্য চিহ্নিত করুন, সিস্টেম স্বয়ংক্রিয়ভাবে স্টক, গ্রাহক লেজার এবং সেলস রিপোর্ট আপডেট করবে।">Returns happen — handle them in seconds. Pull up any past invoice, mark the returned items, and the system automatically updates stock, customer ledger, and sales reports.</p>
+            <ul class="features">
+              <li data-en="Search returns by customer or invoice" data-bn="গ্রাহক বা ইনভয়েস দিয়ে রিটার্ন খুঁজুন">Search returns by customer or invoice</li>
+              <li data-en="Date-range filter for historical sales" data-bn="পুরনো বিক্রয়ের জন্য তারিখ-পরিসীমা ফিল্টার">Date-range filter for historical sales</li>
+              <li data-en="Automatic stock adjustment on return" data-bn="ফেরতের সাথে সাথে স্বয়ংক্রিয় স্টক সমন্বয়">Automatic stock adjustment on return</li>
+              <li data-en="Customer ledger updated in real time" data-bn="রিয়েল-টাইমে গ্রাহক লেজার আপডেট">Customer ledger updated in real time</li>
+              <li data-en="Audit trail — every return permanently recorded" data-bn="অডিট ট্রেইল — প্রতিটি রিটার্ন স্থায়ীভাবে রেকর্ড">Audit trail — every return permanently recorded</li>
+              <li data-en="Printable return slips for customer records" data-bn="গ্রাহকের জন্য প্রিন্টযোগ্য রিটার্ন স্লিপ">Printable return slips for customer records</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="quotation">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-5"><svg width="22" height="22"><use href="#i-file"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Quotation Entry" data-bn="কোটেশন এন্ট্রি">Quotation Entry</div>
+              <div class="module-sub" data-en="Win more deals with branded quotations" data-bn="ব্র্যান্ডেড কোটেশন দিয়ে বেশি ডিল জিতুন">Win more deals with branded quotations</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Send professional, branded quotations in minutes — and convert any quotation into a sale with a single click when the customer agrees." data-bn="কয়েক মিনিটে পেশাদার ও ব্র্যান্ডেড কোটেশন পাঠান — এবং গ্রাহক রাজি হলে এক ক্লিকেই কোটেশনকে বিক্রয়ে রূপান্তর করুন।">Send professional, branded quotations in minutes — and convert any quotation into a sale with a single click when the customer agrees.</p>
+            <ul class="features">
+              <li data-en="Build line-item quotations with VAT &amp; discount" data-bn="ভ্যাট ও ছাড় সহ লাইন-আইটেম কোটেশন তৈরি">Build line-item quotations with VAT &amp; discount</li>
+              <li data-en="Branded, printable quotation invoices" data-bn="ব্র্যান্ডেড, প্রিন্টযোগ্য কোটেশন ইনভয়েস">Branded, printable quotation invoices</li>
+              <li data-en="Convert quotation → sales invoice in one click" data-bn="এক ক্লিকেই কোটেশন → বিক্রয় ইনভয়েস">Convert quotation → sales invoice in one click</li>
+              <li data-en="Track accepted vs lost quotations" data-bn="গৃহীত বনাম হারানো কোটেশন ট্র্যাক">Track accepted vs lost quotations</li>
+              <li data-en="Searchable quotation history" data-bn="অনুসন্ধানযোগ্য কোটেশন ইতিহাস">Searchable quotation history</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="customer">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-7"><svg width="22" height="22"><use href="#i-users"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Customer &amp; Loyalty Management" data-bn="গ্রাহক ও লয়্যালটি ম্যানেজমেন্ট">Customer &amp; Loyalty Management</div>
+              <div class="module-sub" data-en="Turn one-time shoppers into regulars" data-bn="এক-বারের ক্রেতাকে নিয়মিত করুন">Turn one-time shoppers into regulars</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Your customer database is gold — organised, searchable, and reward-ready. Tag regulars, run loyalty points, send birthday SMS, and watch repeat sales climb month after month." data-bn="আপনার গ্রাহক ডাটাবেস হলো সোনা — সুসংগঠিত, অনুসন্ধানযোগ্য এবং রিওয়ার্ড-প্রস্তুত। নিয়মিত গ্রাহকদের ট্যাগ করুন, লয়্যালটি পয়েন্ট দিন, জন্মদিনে এসএমএস পাঠান, এবং প্রতি মাসে বারবার বিক্রয় বাড়তে দেখুন।">Your customer database is gold — organised, searchable, and reward-ready. Tag regulars, run loyalty points, send birthday SMS, and watch repeat sales climb month after month.</p>
+            <ul class="features">
+              <li data-en="Unlimited customers with auto IDs (C01, C02…)" data-bn="অটো আইডি সহ অসীম গ্রাহক (C01, C02…)">Unlimited customers with auto IDs (C01, C02…)</li>
+              <li data-en="Capture name, category, area, address, mobile" data-bn="নাম, ক্যাটাগরি, এলাকা, ঠিকানা, মোবাইল ক্যাপচার">Capture name, category, area, address, mobile</li>
+              <li data-en="Loyalty points earn-and-redeem at counter" data-bn="কাউন্টারে লয়্যালটি পয়েন্ট অর্জন ও রিডিম">Loyalty points earn-and-redeem at counter</li>
+              <li data-en="Membership tiers (Silver, Gold, Platinum)" data-bn="মেম্বারশিপ টিয়ার (সিলভার, গোল্ড, প্ল্যাটিনাম)">Membership tiers (Silver, Gold, Platinum)</li>
+              <li data-en="Filter by category, area, or purchase value" data-bn="ক্যাটাগরি, এলাকা বা ক্রয়মূল্য দিয়ে ফিল্টার">Filter by category, area, or purchase value</li>
+              <li data-en="Branded printable customer directory" data-bn="ব্র্যান্ডেড প্রিন্টযোগ্য গ্রাহক ডিরেক্টরি">Branded printable customer directory</li>
+              <li data-en="Per-customer history: sales, dues, returns" data-bn="প্রতি-গ্রাহকের ইতিহাস: বিক্রয়, বকেয়া, ফেরত">Per-customer history: sales, dues, returns</li>
+              <li data-en="Quick search across the entire database" data-bn="পুরো ডাটাবেসে দ্রুত অনুসন্ধান">Quick search across the entire database</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="payment">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-3"><svg width="22" height="22"><use href="#i-card"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Customer Payments &amp; Dues" data-bn="গ্রাহক পেমেন্ট ও বকেয়া">Customer Payments &amp; Dues</div>
+              <div class="module-sub" data-en="Never lose track of who owes what" data-bn="কে কত বকেয়া সব সময় জানুন">Never lose track of who owes what</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Record cash receipts, adjustments, and bank deposits — and the customer ledger updates instantly across the system." data-bn="ক্যাশ রিসিট, সমন্বয় এবং ব্যাংক জমা রেকর্ড করুন — এবং সিস্টেম জুড়ে গ্রাহক লেজার তাৎক্ষণিক আপডেট হয়।">Record cash receipts, adjustments, and bank deposits — and the customer ledger updates instantly across the system.</p>
+            <ul class="features">
+              <li data-en="Cash Receive, Adjustment, Previous Due Payment" data-bn="ক্যাশ গ্রহণ, সমন্বয়, পূর্বের বকেয়া পরিশোধ">Cash Receive, Adjustment, Previous Due Payment</li>
+              <li data-en="Auto-generated transaction IDs (TR-19626…)" data-bn="স্বয়ংক্রিয় লেনদেন আইডি (TR-19626…)">Auto-generated transaction IDs (TR-19626…)</li>
+              <li data-en="Account ID lookup with live name &amp; due balance" data-bn="লাইভ নাম ও বকেয়া ব্যালেন্স সহ অ্যাকাউন্ট আইডি লুকআপ">Account ID lookup with live name &amp; due balance</li>
+              <li data-en="&quot;Deposit to Bank&quot; toggle for cash banking" data-bn="ক্যাশ ব্যাংকিংয়ের জন্য &quot;Deposit to Bank&quot; টগল">"Deposit to Bank" toggle for cash banking</li>
+              <li data-en="Searchable transaction information table" data-bn="অনুসন্ধানযোগ্য লেনদেন তথ্য টেবিল">Searchable transaction information table</li>
+              <li data-en="Edit and delete with full audit logging" data-bn="সম্পূর্ণ অডিট লগিং সহ এডিট ও ডিলিট">Edit and delete with full audit logging</li>
+              <li data-en="Optional SMS receipt to customer" data-bn="গ্রাহককে ঐচ্ছিক এসএমএস রিসিট">Optional SMS receipt to customer</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="order">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-8"><svg width="22" height="22"><use href="#i-clipboard"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Order Module" data-bn="অর্ডার মডিউল">Order Module</div>
+              <div class="module-sub" data-en="Capture &amp; fulfil every customer order" data-bn="প্রতিটি গ্রাহক অর্ডার গ্রহণ ও সরবরাহ">Capture &amp; fulfil every customer order</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Capture and fulfil customer orders before they walk away. Convert orders into invoices when ready, and never let a deal slip through the cracks." data-bn="গ্রাহক চলে যাওয়ার আগেই অর্ডার গ্রহণ ও সরবরাহ করুন। প্রস্তুত হলে অর্ডারকে ইনভয়েসে রূপান্তর করুন, একটি ডিলও যেন হাতছাড়া না হয়।">Capture and fulfil customer orders before they walk away. Convert orders into invoices when ready, and never let a deal slip through the cracks.</p>
+            <ul class="features">
+              <li data-en="Order entry with delivery date and notes" data-bn="ডেলিভারি তারিখ ও নোট সহ অর্ডার এন্ট্রি">Order entry with delivery date and notes</li>
+              <li data-en="Track pending, processing, and delivered orders" data-bn="অপেক্ষমান, প্রক্রিয়াধীন এবং ডেলিভারি হওয়া অর্ডার ট্র্যাক">Track pending, processing, and delivered orders</li>
+              <li data-en="Convert order → invoice with one click" data-bn="এক ক্লিকেই অর্ডার → ইনভয়েস">Convert order → invoice with one click</li>
+              <li data-en="Customer-wise order history" data-bn="গ্রাহক-অনুযায়ী অর্ডার ইতিহাস">Customer-wise order history</li>
+              <li data-en="Reduces missed-sale opportunities" data-bn="হাতছাড়া বিক্রয়ের সুযোগ কমায়">Reduces missed-sale opportunities</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="discount">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-6"><svg width="22" height="22"><use href="#i-tag"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Discount &amp; Offer Management" data-bn="ডিসকাউন্ট ও অফার ম্যানেজমেন্ট">Discount &amp; Offer Management</div>
+              <div class="module-sub" data-en="Run promotions that actually drive sales" data-bn="যে প্রমোশন সত্যিই বিক্রয় বাড়ায়">Run promotions that actually drive sales</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Plan, launch, and measure every promotional offer — from percentage discounts to seasonal campaigns. Boost footfall and average ticket size without the guesswork." data-bn="প্রতিটি প্রমোশনাল অফার পরিকল্পনা, চালু এবং পরিমাপ করুন — শতাংশ ছাড় থেকে শুরু করে সিজনাল ক্যাম্পেইন পর্যন্ত। অনুমান নয়, ডেটার ভিত্তিতে গ্রাহক সংখ্যা ও গড় টিকিট সাইজ বাড়ান।">Plan, launch, and measure every promotional offer — from percentage discounts to seasonal campaigns. Boost footfall and average ticket size without the guesswork.</p>
+            <ul class="features">
+              <li data-en="Flat &amp; percentage discount rules" data-bn="ফ্ল্যাট ও শতাংশ ভিত্তিক ছাড় নিয়ম">Flat &amp; percentage discount rules</li>
+              <li data-en="Time-bound offers with auto-expiry" data-bn="স্বয়ংক্রিয়-মেয়াদ সহ সময়-নির্দিষ্ট অফার">Time-bound offers with auto-expiry</li>
+              <li data-en="Customer-category specific pricing" data-bn="গ্রাহক-ক্যাটাগরি ভিত্তিক বিশেষ মূল্য">Customer-category specific pricing</li>
+              <li data-en="Bulk-purchase &amp; tiered discount support" data-bn="বাল্ক-ক্রয় ও স্তরবদ্ধ ছাড় সমর্থন">Bulk-purchase &amp; tiered discount support</li>
+              <li data-en="Performance reports — see what worked" data-bn="পারফরম্যান্স রিপোর্ট — দেখুন কোনটি কাজ করেছে">Performance reports — see what worked</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== INVENTORY & PURCHASE ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#10b981"><use href="#i-package"/></svg><h3 data-en="Inventory &amp; Purchase" data-bn="ইনভেন্টরি ও ক্রয়">Inventory &amp; Purchase</h3><div class="line"></div></div>
+
+      <section id="purchase">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-1"><svg width="22" height="22"><use href="#i-bag"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Purchase Module" data-bn="ক্রয় মডিউল">Purchase Module</div>
+              <div class="module-sub" data-en="Control your cost side as tightly as sales" data-bn="বিক্রয়ের মতো ব্যয়ের দিকটিও কঠোরভাবে নিয়ন্ত্রণ">Control your cost side as tightly as sales</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Record supplier purchases, returns, and payments — stock automatically updates with every entry." data-bn="সাপ্লায়ার ক্রয়, ফেরত এবং পেমেন্ট রেকর্ড করুন — প্রতিটি এন্ট্রির সাথে স্টক স্বয়ংক্রিয় আপডেট হয়।">Record supplier purchases, returns, and payments — stock automatically updates with every entry.</p>
+            <ul class="features">
+              <li data-en="Supplier-wise purchase entry with auto-numbered invoices" data-bn="অটো-নম্বরযুক্ত ইনভয়েস সহ সাপ্লায়ার-ভিত্তিক ক্রয় এন্ট্রি">Supplier-wise purchase entry with auto-numbered invoices</li>
+              <li data-en="Purchase return management" data-bn="ক্রয় রিটার্ন ম্যানেজমেন্ট">Purchase return management</li>
+              <li data-en="Supplier ledger and due tracking" data-bn="সাপ্লায়ার লেজার ও বকেয়া ট্র্যাকিং">Supplier ledger and due tracking</li>
+              <li data-en="Auto-update of inventory on purchase" data-bn="ক্রয়ের সাথে সাথে ইনভেন্টরি অটো-আপডেট">Auto-update of inventory on purchase</li>
+              <li data-en="Cost price tracking for accurate profit calculation" data-bn="সঠিক লাভ গণনার জন্য মূল্য ট্র্যাকিং">Cost price tracking for accurate profit calculation</li>
+              <li data-en="Purchase reports by supplier, date, or product" data-bn="সাপ্লায়ার, তারিখ বা পণ্য অনুসারে ক্রয় রিপোর্ট">Purchase reports by supplier, date, or product</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="supplier">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-7"><svg width="22" height="22"><use href="#i-truck"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Supplier Management" data-bn="সাপ্লায়ার ম্যানেজমেন্ট">Supplier Management</div>
+              <div class="module-sub" data-en="Strong supplier relationships, well-tracked" data-bn="শক্তিশালী সাপ্লায়ার সম্পর্ক, সঠিকভাবে ট্র্যাক">Strong supplier relationships, well-tracked</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Maintain a complete supplier database with full transactional history — payments, dues, and performance — so you always know who delivers and who delays." data-bn="সম্পূর্ণ লেনদেন ইতিহাস সহ একটি সাপ্লায়ার ডাটাবেস বজায় রাখুন — পেমেন্ট, বকেয়া এবং পারফরম্যান্স — যাতে কে সময়মত ডেলিভারি দেয় আর কে দেরি করে তা সবসময় জানতে পারেন।">Maintain a complete supplier database with full transactional history — payments, dues, and performance — so you always know who delivers and who delays.</p>
+            <ul class="features">
+              <li data-en="Supplier directory with full contact details" data-bn="সম্পূর্ণ যোগাযোগের তথ্য সহ সাপ্লায়ার ডিরেক্টরি">Supplier directory with full contact details</li>
+              <li data-en="Supplier-wise payable tracking" data-bn="সাপ্লায়ার-ভিত্তিক পরিশোধ্য ট্র্যাকিং">Supplier-wise payable tracking</li>
+              <li data-en="Payment history &amp; due reminders" data-bn="পেমেন্ট ইতিহাস ও বকেয়া রিমাইন্ডার">Payment history &amp; due reminders</li>
+              <li data-en="Lead-time and reliability tracking" data-bn="লিড-টাইম ও নির্ভরযোগ্যতা ট্র্যাকিং">Lead-time and reliability tracking</li>
+              <li data-en="Branded supplier statements" data-bn="ব্র্যান্ডেড সাপ্লায়ার স্টেটমেন্ট">Branded supplier statements</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="stock">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-3"><svg width="22" height="22"><use href="#i-package"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Stock &amp; Inventory Management" data-bn="স্টক ও ইনভেন্টরি ম্যানেজমেন্ট">Stock &amp; Inventory Management</div>
+              <div class="module-sub" data-en="Track every SKU, every expiry, every movement" data-bn="প্রতিটি SKU, প্রতিটি মেয়াদ, প্রতিটি মুভমেন্ট ট্র্যাক">Track every SKU, every expiry, every movement</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="For a supershop, expired or stockout items mean direct losses. This module makes sure none slips through the cracks — across thousands of SKUs." data-bn="একটি সুপারশপের জন্য মেয়াদোত্তীর্ণ বা স্টকআউট পণ্য মানেই সরাসরি লোকসান। এই মডিউল নিশ্চিত করে যে হাজার হাজার SKU-এর মধ্যে একটিও যেন হাতছাড়া না হয়।">For a supershop, expired or stockout items mean direct losses. This module makes sure none slips through the cracks — across thousands of SKUs.</p>
+            <ul class="features">
+              <li data-en="Stock History — every movement recorded" data-bn="স্টক ইতিহাস — প্রতিটি মুভমেন্ট রেকর্ড">Stock History — every movement recorded</li>
+              <li data-en="Total Stock report with real-time valuation" data-bn="রিয়েল-টাইম মূল্যায়ন সহ মোট স্টক রিপোর্ট">Total Stock report with real-time valuation</li>
+              <li data-en="Expiry-date tracking with early warnings" data-bn="প্রাথমিক সতর্কতা সহ মেয়াদ-তারিখ ট্র্যাকিং">Expiry-date tracking with early warnings</li>
+              <li data-en="Stock Available — instant availability check" data-bn="স্টক উপলব্ধ — তাৎক্ষণিক উপলব্ধতা যাচাই">Stock Available — instant availability check</li>
+              <li data-en="Product Price List with print/export" data-bn="প্রিন্ট/এক্সপোর্ট সহ পণ্য মূল্য তালিকা">Product Price List with print/export</li>
+              <li data-en="Low-stock alerts so you never run out" data-bn="স্টক শেষ না হওয়ার জন্য কম-স্টক অ্যালার্ট">Low-stock alerts so you never run out</li>
+              <li data-en="Branch &amp; counter-wise stock visibility" data-bn="ব্রাঞ্চ ও কাউন্টার-ভিত্তিক স্টক দৃশ্যমানতা">Branch &amp; counter-wise stock visibility</li>
+              <li data-en="Stock-take &amp; physical audit support" data-bn="স্টক-টেক ও ফিজিক্যাল অডিট সাপোর্ট">Stock-take &amp; physical audit support</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="barcode">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-2"><svg width="22" height="22"><use href="#i-barcode"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Barcode System" data-bn="বারকোড সিস্টেম">Barcode System</div>
+              <div class="module-sub" data-en="The backbone of every modern supershop" data-bn="প্রতিটি আধুনিক সুপারশপের মেরুদণ্ড">The backbone of every modern supershop</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Generate barcodes for every product and scan at billing — the difference between a 2-minute checkout and a 15-second checkout. Customers will keep coming back for the speed alone." data-bn="প্রতিটি পণ্যের জন্য বারকোড তৈরি করুন এবং বিলিংয়ের সময় স্ক্যান করুন — ২ মিনিটের চেকআউট আর ১৫ সেকেন্ডের চেকআউটের পার্থক্য। শুধু এই গতির কারণেই গ্রাহক বারবার ফিরে আসবেন।">Generate barcodes for every product and scan at billing — the difference between a 2-minute checkout and a 15-second checkout. Customers will keep coming back for the speed alone.</p>
+            <ul class="features">
+              <li data-en="Auto-generate product &amp; price-tag barcodes" data-bn="পণ্য ও মূল্য-ট্যাগ বারকোড অটো-জেনারেট">Auto-generate product &amp; price-tag barcodes</li>
+              <li data-en="Print barcode labels in bulk on A4 sheets" data-bn="A4 শিটে বাল্কে বারকোড লেবেল প্রিন্ট">Print barcode labels in bulk on A4 sheets</li>
+              <li data-en="Scan-to-bill at the counter" data-bn="কাউন্টারে স্ক্যান-টু-বিল">Scan-to-bill at the counter</li>
+              <li data-en="Works with any standard USB barcode scanner" data-bn="যেকোনো স্ট্যান্ডার্ড USB বারকোড স্ক্যানারের সাথে কাজ করে">Works with any standard USB barcode scanner</li>
+              <li data-en="Supports weight-based barcodes (loose items)" data-bn="ওজন-ভিত্তিক বারকোড সমর্থন করে (খোলা পণ্য)">Supports weight-based barcodes (loose items)</li>
+              <li data-en="Reduces billing errors to near zero" data-bn="বিলিং ত্রুটি প্রায় শূন্যে নামিয়ে আনে">Reduces billing errors to near zero</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== OPERATIONS ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#f59e0b"><use href="#i-tools"/></svg><h3 data-en="Operations" data-bn="অপারেশনস">Operations</h3><div class="line"></div></div>
+
+      <section id="servicing">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-4"><svg width="22" height="22"><use href="#i-tools"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Service &amp; Warranty Module" data-bn="সার্ভিস ও ওয়ারেন্টি মডিউল">Service &amp; Warranty Module</div>
+              <div class="module-sub" data-en="Handle warranty claims for electronics &amp; appliances" data-bn="ইলেকট্রনিক্স ও যন্ত্রপাতির ওয়ারেন্টি দাবি সামলান">Handle warranty claims for electronics &amp; appliances</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="For supershops selling electronics, appliances, or any item with a warranty — track every service request, repair, and replacement commitment so customers stay loyal and repeat buyers come back." data-bn="যে সুপারশপ ইলেকট্রনিক্স, যন্ত্রপাতি বা ওয়ারেন্টিযুক্ত যেকোনো পণ্য বিক্রি করে — প্রতিটি সার্ভিস অনুরোধ, মেরামত ও প্রতিস্থাপন প্রতিশ্রুতি ট্র্যাক করুন যাতে গ্রাহকরা অনুগত থাকেন এবং বারবার ফিরে আসেন।">For supershops selling electronics, appliances, or any item with a warranty — track every service request, repair, and replacement commitment so customers stay loyal and repeat buyers come back.</p>
+            <ul class="features">
+              <li data-en="Auto-generated Service IDs (e.g. SR-001)" data-bn="স্বয়ংক্রিয় সার্ভিস আইডি (যেমন SR-001)">Auto-generated Service IDs (e.g. SR-001)</li>
+              <li data-en="Capture customer, product, qty, detailed notes" data-bn="গ্রাহক, পণ্য, পরিমাণ, বিস্তারিত নোট ক্যাপচার">Capture customer, product, qty, detailed notes</li>
+              <li data-en="Set delivery date and service fee" data-bn="ডেলিভারি তারিখ ও সার্ভিস ফি নির্ধারণ">Set delivery date and service fee</li>
+              <li data-en="Live service information table" data-bn="লাইভ সার্ভিস তথ্য টেবিল">Live service information table</li>
+              <li data-en="Status: pending, in-progress, delivered" data-bn="স্ট্যাটাস: অপেক্ষমান, প্রক্রিয়াধীন, ডেলিভারি">Status: pending, in-progress, delivered</li>
+              <li data-en="Search, filter, and print service history" data-bn="সার্ভিস ইতিহাস অনুসন্ধান, ফিল্টার ও প্রিন্ট">Search, filter, and print service history</li>
+              <li data-en="SMS alerts when work is complete" data-bn="কাজ শেষ হলে এসএমএস অ্যালার্ট">SMS alerts when work is complete</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="replace">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-5"><svg width="22" height="22"><use href="#i-swap"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Product Replacement" data-bn="পণ্য পরিবর্তন">Product Replacement</div>
+              <div class="module-sub" data-en="Clean, traceable swaps — protects stock &amp; trust" data-bn="পরিষ্কার, ট্রেসেবল বিনিময় — স্টক ও বিশ্বাস রক্ষা">Clean, traceable swaps — protects stock &amp; trust</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="When a customer needs an item swapped, do it in a clean, traceable way that protects your stock numbers and your customer relationship." data-bn="যখন কোনো গ্রাহকের পণ্য পরিবর্তন প্রয়োজন, এটি এমন পরিষ্কার ও ট্রেসেবল উপায়ে করুন যা আপনার স্টক সংখ্যা এবং গ্রাহক সম্পর্ক উভয়ই রক্ষা করে।">When a customer needs an item swapped, do it in a clean, traceable way that protects your stock numbers and your customer relationship.</p>
+            <ul class="features">
+              <li data-en="One-click replacement linked to original invoice" data-bn="মূল ইনভয়েসের সাথে এক-ক্লিকে প্রতিস্থাপন">One-click replacement linked to original invoice</li>
+              <li data-en="Automatic in/out stock movement records" data-bn="স্বয়ংক্রিয় ইন/আউট স্টক মুভমেন্ট রেকর্ড">Automatic in/out stock movement records</li>
+              <li data-en="Difference amount calculated instantly" data-bn="পার্থক্যের পরিমাণ তাৎক্ষণিক হিসাব">Difference amount calculated instantly</li>
+              <li data-en="Replacement history visible per customer" data-bn="প্রতি গ্রাহকের প্রতিস্থাপন ইতিহাস দৃশ্যমান">Replacement history visible per customer</li>
+              <li data-en="Prevents revenue leakage from off-the-books swaps" data-bn="হিসাব-বহির্ভূত বিনিময় থেকে রাজস্ব ক্ষতি প্রতিরোধ">Prevents revenue leakage from off-the-books swaps</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="address">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-6"><svg width="22" height="22"><use href="#i-address"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Address Book" data-bn="ঠিকানা বই">Address Book</div>
+              <div class="module-sub" data-en="Unified directory of all your contacts" data-bn="আপনার সকল যোগাযোগের ইউনিফাইড ডিরেক্টরি">Unified directory of all your contacts</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="A unified directory of every customer, supplier, and contact your business deals with — searchable, exportable, and always up to date." data-bn="আপনার ব্যবসার সাথে সংশ্লিষ্ট প্রতিটি গ্রাহক, সাপ্লায়ার ও যোগাযোগের একটি ইউনিফাইড ডিরেক্টরি — অনুসন্ধানযোগ্য, এক্সপোর্টযোগ্য এবং সবসময় হালনাগাদ।">A unified directory of every customer, supplier, and contact your business deals with — searchable, exportable, and always up to date.</p>
+            <ul class="features">
+              <li data-en="Centralised contact directory" data-bn="কেন্দ্রীয় যোগাযোগ ডিরেক্টরি">Centralised contact directory</li>
+              <li data-en="Tag contacts as customer, supplier, or other" data-bn="যোগাযোগগুলো গ্রাহক, সাপ্লায়ার বা অন্য হিসেবে ট্যাগ">Tag contacts as customer, supplier, or other</li>
+              <li data-en="Export to print or share" data-bn="প্রিন্ট বা শেয়ারের জন্য এক্সপোর্ট">Export to print or share</li>
+              <li data-en="Click-to-call from supported devices" data-bn="সমর্থিত ডিভাইস থেকে ক্লিক-টু-কল">Click-to-call from supported devices</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== FINANCE ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#22c55e"><use href="#i-cash"/></svg><h3 data-en="Finance" data-bn="অর্থ ব্যবস্থাপনা">Finance</h3><div class="line"></div></div>
+
+      <section id="accounts">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-7"><svg width="22" height="22"><use href="#i-book"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Accounts Module" data-bn="হিসাব মডিউল">Accounts Module</div>
+              <div class="module-sub" data-en="Clean financial picture without manual ledgers" data-bn="ম্যানুয়াল লেজার ছাড়াই পরিষ্কার আর্থিক চিত্র">Clean financial picture without manual ledgers</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="The accounts module ties together every cash receipt, payment, and adjustment from sales, purchases, and HR — giving you a clean financial picture without an accountant on site." data-bn="হিসাব মডিউল বিক্রয়, ক্রয় এবং এইচআর থেকে প্রতিটি ক্যাশ রিসিট, পেমেন্ট ও সমন্বয়কে একসাথে যুক্ত করে — সাইটে অ্যাকাউন্ট্যান্ট ছাড়াই আপনাকে পরিষ্কার আর্থিক চিত্র দেয়।">The accounts module ties together every cash receipt, payment, and adjustment from sales, purchases, and HR — giving you a clean financial picture without an accountant on site.</p>
+            <ul class="features">
+              <li data-en="Income, expense, and adjustment tracking" data-bn="আয়, ব্যয় এবং সমন্বয় ট্র্যাকিং">Income, expense, and adjustment tracking</li>
+              <li data-en="Cash and bank account management" data-bn="ক্যাশ ও ব্যাংক অ্যাকাউন্ট ব্যবস্থাপনা">Cash and bank account management</li>
+              <li data-en="Daily, monthly, and yearly P&amp;L summaries" data-bn="দৈনিক, মাসিক ও বার্ষিক লাভ-ক্ষতি সারাংশ">Daily, monthly, and yearly P&amp;L summaries</li>
+              <li data-en="Transaction-level audit trail" data-bn="লেনদেন-স্তরের অডিট ট্রেইল">Transaction-level audit trail</li>
+              <li data-en="Integrated with sales, purchase, and HR data" data-bn="বিক্রয়, ক্রয় এবং এইচআর ডেটার সাথে ইন্টিগ্রেটেড">Integrated with sales, purchase, and HR data</li>
+              <li data-en="Printable statements for tax and reporting" data-bn="ট্যাক্স ও রিপোর্টিংয়ের জন্য প্রিন্টযোগ্য স্টেটমেন্ট">Printable statements for tax and reporting</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="expense">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-8"><svg width="22" height="22"><use href="#i-receipt"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Expense Management" data-bn="ব্যয় ব্যবস্থাপনা">Expense Management</div>
+              <div class="module-sub" data-en="Track every taka going out" data-bn="বের হওয়া প্রতিটি টাকা ট্র্যাক">Track every taka going out</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Capture every operational expense — rent, utilities, transport, staff costs — categorised and reportable so you know exactly where your money is going." data-bn="প্রতিটি অপারেশনাল ব্যয় ক্যাপচার করুন — ভাড়া, ইউটিলিটি, পরিবহন, কর্মী খরচ — শ্রেণীবদ্ধ ও রিপোর্টযোগ্য, যাতে আপনার টাকা কোথায় যাচ্ছে ঠিক জানতে পারেন।">Capture every operational expense — rent, utilities, transport, staff costs — categorised and reportable so you know exactly where your money is going.</p>
+            <ul class="features">
+              <li data-en="Categorised expense entries" data-bn="শ্রেণীবদ্ধ ব্যয় এন্ট্রি">Categorised expense entries</li>
+              <li data-en="Recurring expense templates" data-bn="পুনরাবৃত্ত ব্যয় টেমপ্লেট">Recurring expense templates</li>
+              <li data-en="Voucher-based expense approval flow" data-bn="ভাউচার-ভিত্তিক ব্যয় অনুমোদন প্রক্রিয়া">Voucher-based expense approval flow</li>
+              <li data-en="Expense reports by date or category" data-bn="তারিখ বা শ্রেণী অনুসারে ব্যয় রিপোর্ট">Expense reports by date or category</li>
+              <li data-en="Direct integration with Accounts" data-bn="হিসাব মডিউলের সাথে সরাসরি ইন্টিগ্রেশন">Direct integration with Accounts</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="bank">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-3"><svg width="22" height="22"><use href="#i-cash"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Bank &amp; Cash Management" data-bn="ব্যাংক ও ক্যাশ ম্যানেজমেন্ট">Bank &amp; Cash Management</div>
+              <div class="module-sub" data-en="Daily cash closing made effortless" data-bn="দৈনিক ক্যাশ ক্লোজিং অনায়াসেই">Daily cash closing made effortless</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Manage multiple bank accounts and cash registers in one place — with daily closing reports that match physical counts to system records every evening." data-bn="একাধিক ব্যাংক অ্যাকাউন্ট ও ক্যাশ রেজিস্টার এক জায়গায় পরিচালনা করুন — দৈনিক ক্লোজিং রিপোর্টের মাধ্যমে প্রতি সন্ধ্যায় ফিজিক্যাল কাউন্ট ও সিস্টেম রেকর্ড মিলিয়ে নিন।">Manage multiple bank accounts and cash registers in one place — with daily closing reports that match physical counts to system records every evening.</p>
+            <ul class="features">
+              <li data-en="Multiple bank account support" data-bn="একাধিক ব্যাংক অ্যাকাউন্ট সমর্থন">Multiple bank account support</li>
+              <li data-en="Cash deposit &amp; withdrawal tracking" data-bn="ক্যাশ জমা ও উত্তোলন ট্র্যাকিং">Cash deposit &amp; withdrawal tracking</li>
+              <li data-en="Daily cash closing report" data-bn="দৈনিক ক্যাশ ক্লোজিং রিপোর্ট">Daily cash closing report</li>
+              <li data-en="Bank reconciliation tools" data-bn="ব্যাংক রিকনসিলিয়েশন টুল">Bank reconciliation tools</li>
+              <li data-en="Cheque and online transfer logs" data-bn="চেক ও অনলাইন ট্রান্সফার লগ">Cheque and online transfer logs</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="hr">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-2"><svg width="22" height="22"><use href="#i-people"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="HR &amp; Payroll" data-bn="এইচআর ও পেরোল">HR &amp; Payroll</div>
+              <div class="module-sub" data-en="Pay accurately, retain talent" data-bn="সঠিকভাবে পেমেন্ট, দক্ষ কর্মী ধরে রাখুন">Pay accurately, retain talent</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Manage your team — attendance, salaries, advances, and bonuses — without juggling separate apps. Pay accurately, retain talent, and keep records clean." data-bn="আপনার টিমকে পরিচালনা করুন — উপস্থিতি, বেতন, অগ্রিম এবং বোনাস — আলাদা আলাদা অ্যাপ ছাড়াই। সঠিকভাবে পেমেন্ট করুন, দক্ষ কর্মী ধরে রাখুন এবং রেকর্ড পরিষ্কার রাখুন।">Manage your team — attendance, salaries, advances, and bonuses — without juggling separate apps. Pay accurately, retain talent, and keep records clean.</p>
+            <ul class="features">
+              <li data-en="Employee profiles with role and branch" data-bn="পদ ও ব্রাঞ্চ সহ কর্মী প্রোফাইল">Employee profiles with role and branch</li>
+              <li data-en="Monthly salary generation with one click" data-bn="এক ক্লিকে মাসিক বেতন তৈরি">Monthly salary generation with one click</li>
+              <li data-en="Salary advance and bonus management" data-bn="বেতন অগ্রিম ও বোনাস ব্যবস্থাপনা">Salary advance and bonus management</li>
+              <li data-en="Attendance and leave tracking" data-bn="উপস্থিতি ও ছুটি ট্র্যাকিং">Attendance and leave tracking</li>
+              <li data-en="Salary slip printing" data-bn="বেতন স্লিপ প্রিন্ট">Salary slip printing</li>
+              <li data-en="HR expense flows directly into Accounts" data-bn="এইচআর ব্যয় সরাসরি হিসাব মডিউলে">HR expense flows directly into Accounts</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== REPORTS & ANALYTICS ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#8b5cf6"><use href="#i-chart"/></svg><h3 data-en="Reports &amp; Analytics" data-bn="রিপোর্ট ও অ্যানালিটিক্স">Reports &amp; Analytics</h3><div class="line"></div></div>
+
+      <section id="reports">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-5"><svg width="22" height="22"><use href="#i-chart"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Reports Module" data-bn="রিপোর্ট মডিউল">Reports Module</div>
+              <div class="module-sub" data-en="Every report you need — in seconds" data-bn="যা যা রিপোর্ট দরকার — কয়েক সেকেন্ডে">Every report you need — in seconds</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="The real power of an ERP is the insight it gives you. Get every report you need — from a single sale to a full yearly summary — in seconds, not days." data-bn="ইআরপির আসল শক্তি হলো এটি যে অন্তর্দৃষ্টি দেয়। একটি বিক্রয় থেকে শুরু করে পুরো বার্ষিক সারসংক্ষেপ পর্যন্ত — যা যা রিপোর্ট প্রয়োজন তা কয়েক সেকেন্ডেই পান, কয়েক দিন নয়।">The real power of an ERP is the insight it gives you. Get every report you need — from a single sale to a full yearly summary — in seconds, not days.</p>
+            <ul class="features">
+              <li data-en="Quotation Invoice report" data-bn="কোটেশন ইনভয়েস রিপোর্ট">Quotation Invoice report</li>
+              <li data-en="Sales Invoice report" data-bn="সেলস ইনভয়েস রিপোর্ট">Sales Invoice report</li>
+              <li data-en="Sales Record (by date, type, search)" data-bn="সেলস রেকর্ড (তারিখ, ধরন, অনুসন্ধান)">Sales Record (by date, type, search)</li>
+              <li data-en="Sale Return list" data-bn="সেল রিটার্ন তালিকা">Sale Return list</li>
+              <li data-en="Servicing History with status filters" data-bn="স্ট্যাটাস ফিল্টার সহ সার্ভিসিং ইতিহাস">Servicing History with status filters</li>
+              <li data-en="Customer Due List — who owes you what" data-bn="গ্রাহক বকেয়া তালিকা — কে কত বকেয়া">Customer Due List — who owes you what</li>
+              <li data-en="Customer Payment Report" data-bn="গ্রাহক পেমেন্ট রিপোর্ট">Customer Payment Report</li>
+              <li data-en="Productwise Sales — find your top sellers" data-bn="পণ্য-ভিত্তিক বিক্রয় — শীর্ষ বিক্রেতা খুঁজুন">Productwise Sales — find your top sellers</li>
+              <li data-en="Customerwise Sales — find your best buyers" data-bn="গ্রাহক-ভিত্তিক বিক্রয় — সেরা ক্রেতা খুঁজুন">Customerwise Sales — find your best buyers</li>
+              <li data-en="Invoice Product Details" data-bn="ইনভয়েস পণ্য বিবরণ">Invoice Product Details</li>
+              <li data-en="Product Price List" data-bn="পণ্য মূল্য তালিকা">Product Price List</li>
+              <li data-en="All reports printable on company letterhead" data-bn="সমস্ত রিপোর্ট কোম্পানির লেটারহেডে প্রিন্টযোগ্য">All reports printable on company letterhead</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="analytics">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-1"><svg width="22" height="22"><use href="#i-chart"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Business Analytics" data-bn="বিজনেস অ্যানালিটিক্স">Business Analytics</div>
+              <div class="module-sub" data-en="Visual dashboards that drive decisions" data-bn="যে ভিজ্যুয়াল ড্যাশবোর্ড সিদ্ধান্ত নিতে সাহায্য করে">Visual dashboards that drive decisions</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Move from reports to insights. Visual dashboards highlight trends, top performers, and warning signs so you spend more time deciding and less time hunting for data." data-bn="রিপোর্ট থেকে অন্তর্দৃষ্টিতে যান। ভিজ্যুয়াল ড্যাশবোর্ড ট্রেন্ড, শীর্ষ পারফর্মার এবং সতর্ক সংকেত হাইলাইট করে — যাতে আপনি সিদ্ধান্ত নিতে বেশি সময় দিতে পারেন, ডেটা খুঁজতে কম।">Move from reports to insights. Visual dashboards highlight trends, top performers, and warning signs so you spend more time deciding and less time hunting for data.</p>
+            <ul class="features">
+              <li data-en="Sales trend charts (daily, weekly, monthly)" data-bn="বিক্রয় ট্রেন্ড চার্ট (দৈনিক, সাপ্তাহিক, মাসিক)">Sales trend charts (daily, weekly, monthly)</li>
+              <li data-en="Top 10 products and customers at a glance" data-bn="এক নজরে শীর্ষ ১০ পণ্য ও গ্রাহক">Top 10 products and customers at a glance</li>
+              <li data-en="Profit-margin visualisation" data-bn="লাভের মার্জিন ভিজ্যুয়ালাইজেশন">Profit-margin visualisation</li>
+              <li data-en="Branch comparison dashboards" data-bn="ব্রাঞ্চ তুলনা ড্যাশবোর্ড">Branch comparison dashboards</li>
+              <li data-en="Slow-moving stock alerts" data-bn="ধীর-গতির স্টক অ্যালার্ট">Slow-moving stock alerts</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== SYSTEM & SECURITY ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#ec4899"><use href="#i-settings"/></svg><h3 data-en="System &amp; Security" data-bn="সিস্টেম ও সিকিউরিটি">System &amp; Security</h3><div class="line"></div></div>
+
+      <section id="admin">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-6"><svg width="22" height="22"><use href="#i-settings"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Administration" data-bn="প্রশাসন">Administration</div>
+              <div class="module-sub" data-en="Stay in full control" data-bn="পুরো নিয়ন্ত্রণ আপনার হাতে">Stay in full control</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Add new users, set permissions, configure branches, customise categories — all without calling the developer." data-bn="নতুন ইউজার যোগ করুন, পারমিশন সেট করুন, ব্রাঞ্চ কনফিগার করুন, ক্যাটাগরি কাস্টমাইজ করুন — সব ডেভেলপারকে কল না করেই।">Add new users, set permissions, configure branches, customise categories — all without calling the developer.</p>
+            <ul class="features">
+              <li data-en="User management with role permissions" data-bn="রোল পারমিশন সহ ইউজার ব্যবস্থাপনা">User management with role permissions</li>
+              <li data-en="Branch and outlet configuration" data-bn="ব্রাঞ্চ ও আউটলেট কনফিগারেশন">Branch and outlet configuration</li>
+              <li data-en="Product, customer, supplier categories" data-bn="পণ্য, গ্রাহক, সাপ্লায়ার ক্যাটাগরি">Product, customer, supplier categories</li>
+              <li data-en="VAT, currency, and tax setup" data-bn="ভ্যাট, মুদ্রা এবং কর সেটআপ">VAT, currency, and tax setup</li>
+              <li data-en="Company information &amp; logo customisation" data-bn="কোম্পানির তথ্য ও লোগো কাস্টমাইজেশন">Company information &amp; logo customisation</li>
+              <li data-en="Backup and restore tools" data-bn="ব্যাকআপ ও রিস্টোর টুল">Backup and restore tools</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="users">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-3"><svg width="22" height="22"><use href="#i-shield"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="User Access Control" data-bn="ইউজার অ্যাক্সেস কন্ট্রোল">User Access Control</div>
+              <div class="module-sub" data-en="Right access for the right people" data-bn="সঠিক মানুষের জন্য সঠিক অ্যাক্সেস">Right access for the right people</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Granular role-based permissions keep sensitive financial data away from the front counter, while giving managers the visibility they need." data-bn="সূক্ষ্ম রোল-ভিত্তিক পারমিশন সংবেদনশীল আর্থিক তথ্যকে কাউন্টার থেকে দূরে রাখে, একই সাথে ম্যানেজারদের প্রয়োজনীয় দৃশ্যমানতা দেয়।">Granular role-based permissions keep sensitive financial data away from the front counter, while giving managers the visibility they need.</p>
+            <ul class="features">
+              <li data-en="Custom roles (Admin, Manager, Cashier, Accountant)" data-bn="কাস্টম রোল (অ্যাডমিন, ম্যানেজার, ক্যাশিয়ার, অ্যাকাউন্ট্যান্ট)">Custom roles (Admin, Manager, Cashier, Accountant)</li>
+              <li data-en="Module-level permission control" data-bn="মডিউল-স্তরের পারমিশন কন্ট্রোল">Module-level permission control</li>
+              <li data-en="Action-level rights (view, add, edit, delete, print)" data-bn="অ্যাকশন-স্তরের অধিকার (দেখা, যোগ, এডিট, ডিলিট, প্রিন্ট)">Action-level rights (view, add, edit, delete, print)</li>
+              <li data-en="Activity log per user" data-bn="প্রতিটি ইউজারের অ্যাক্টিভিটি লগ">Activity log per user</li>
+              <li data-en="Auto-logout for inactive sessions" data-bn="নিষ্ক্রিয় সেশনের জন্য অটো-লগআউট">Auto-logout for inactive sessions</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="sms">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-7"><svg width="22" height="22"><use href="#i-msg"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="SMS Notifications" data-bn="এসএমএস নোটিফিকেশন">SMS Notifications</div>
+              <div class="module-sub" data-en="Build loyalty with timely updates" data-bn="সময়মত আপডেট দিয়ে আনুগত্য তৈরি করুন">Build loyalty with timely updates</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Build customer loyalty with automated SMS alerts at every key touchpoint — sales confirmation, payment receipts, servicing updates, and promotional broadcasts." data-bn="প্রতিটি গুরুত্বপূর্ণ মুহূর্তে স্বয়ংক্রিয় এসএমএস অ্যালার্টের মাধ্যমে গ্রাহকের আনুগত্য তৈরি করুন — বিক্রয় নিশ্চিতকরণ, পেমেন্ট রিসিট, সার্ভিসিং আপডেট এবং প্রমোশনাল ব্রডকাস্ট।">Build customer loyalty with automated SMS alerts at every key touchpoint — sales confirmation, payment receipts, servicing updates, and promotional broadcasts.</p>
+            <ul class="features">
+              <li data-en="Send SMS on invoice, payment, and servicing events" data-bn="ইনভয়েস, পেমেন্ট এবং সার্ভিসিং ইভেন্টে এসএমএস পাঠান">Send SMS on invoice, payment, and servicing events</li>
+              <li data-en="Bulk promotional SMS to customer segments" data-bn="গ্রাহক সেগমেন্টে বাল্ক প্রমোশনাল এসএমএস">Bulk promotional SMS to customer segments</li>
+              <li data-en="Integrates with major Bangladeshi SMS gateways" data-bn="প্রধান বাংলাদেশী এসএমএস গেটওয়ের সাথে ইন্টিগ্রেশন">Integrates with major Bangladeshi SMS gateways</li>
+              <li data-en="Reduces phone-call follow-ups dramatically" data-bn="ফোন-কল ফলোআপ অনেক কমিয়ে আনে">Reduces phone-call follow-ups dramatically</li>
+              <li data-en="Boosts repeat business through proactive communication" data-bn="সক্রিয় যোগাযোগের মাধ্যমে পুনরাবৃত্ত ব্যবসা বাড়ায়">Boosts repeat business through proactive communication</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="notifications">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-4"><svg width="22" height="22"><use href="#i-bell"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Notification Center" data-bn="নোটিফিকেশন সেন্টার">Notification Center</div>
+              <div class="module-sub" data-en="Never miss what matters" data-bn="গুরুত্বপূর্ণ কিছুই হাতছাড়া হবে না">Never miss what matters</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Low-stock warnings, due payments, servicing deadlines, and daily summaries arrive as in-system notifications — so problems are caught before they become losses." data-bn="কম-স্টক সতর্কতা, বকেয়া পেমেন্ট, সার্ভিসিং ডেডলাইন এবং দৈনিক সারাংশ সিস্টেমের ভেতরে নোটিফিকেশন হিসেবে আসে — যাতে সমস্যাগুলো লোকসান হওয়ার আগেই ধরা পড়ে।">Low-stock warnings, due payments, servicing deadlines, and daily summaries arrive as in-system notifications — so problems are caught before they become losses.</p>
+            <ul class="features">
+              <li data-en="Real-time in-app notifications" data-bn="রিয়েল-টাইম ইন-অ্যাপ নোটিফিকেশন">Real-time in-app notifications</li>
+              <li data-en="Low-stock and re-order alerts" data-bn="কম-স্টক ও রি-অর্ডার অ্যালার্ট">Low-stock and re-order alerts</li>
+              <li data-en="Due-payment reminders" data-bn="বকেয়া পেমেন্ট রিমাইন্ডার">Due-payment reminders</li>
+              <li data-en="Servicing-deadline warnings" data-bn="সার্ভিসিং-ডেডলাইন সতর্কতা">Servicing-deadline warnings</li>
+              <li data-en="Daily &amp; weekly summary digests" data-bn="দৈনিক ও সাপ্তাহিক সারাংশ ডাইজেস্ট">Daily &amp; weekly summary digests</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="backup">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-2"><svg width="22" height="22"><use href="#i-database"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Backup &amp; Security" data-bn="ব্যাকআপ ও সিকিউরিটি">Backup &amp; Security</div>
+              <div class="module-sub" data-en="Your data, safely guarded" data-bn="আপনার ডেটা, নিরাপদে সুরক্ষিত">Your data, safely guarded</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Automatic daily backups, encrypted storage, and one-click restore — so a hardware crash or accidental deletion never costs you a single day of business." data-bn="স্বয়ংক্রিয় দৈনিক ব্যাকআপ, এনক্রিপ্টেড স্টোরেজ এবং এক-ক্লিক রিস্টোর — যাতে হার্ডওয়্যার ক্র্যাশ বা ভুলবশত ডিলিট হলেও আপনার এক দিনের ব্যবসাও হারাবে না।">Automatic daily backups, encrypted storage, and one-click restore — so a hardware crash or accidental deletion never costs you a single day of business.</p>
+            <ul class="features">
+              <li data-en="Scheduled automatic backups" data-bn="শিডিউল করা স্বয়ংক্রিয় ব্যাকআপ">Scheduled automatic backups</li>
+              <li data-en="Encrypted cloud + local storage options" data-bn="এনক্রিপ্টেড ক্লাউড + লোকাল স্টোরেজ অপশন">Encrypted cloud + local storage options</li>
+              <li data-en="One-click restore from any backup point" data-bn="যেকোনো ব্যাকআপ পয়েন্ট থেকে এক-ক্লিক রিস্টোর">One-click restore from any backup point</li>
+              <li data-en="Password hashing &amp; SQL-injection protection" data-bn="পাসওয়ার্ড হ্যাশিং ও SQL-ইনজেকশন সুরক্ষা">Password hashing &amp; SQL-injection protection</li>
+              <li data-en="Activity audit logs for compliance" data-bn="কমপ্লায়েন্সের জন্য অ্যাক্টিভিটি অডিট লগ">Activity audit logs for compliance</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <section id="mobile">
+        <div class="module">
+          <button class="module-header">
+            <div class="module-icon icon-1"><svg width="22" height="22"><use href="#i-globe"/></svg></div>
+            <div class="module-title-wrap">
+              <div class="module-title" data-en="Mobile-Ready Access" data-bn="মোবাইল-রেডি অ্যাক্সেস">Mobile-Ready Access</div>
+              <div class="module-sub" data-en="Manage your business from anywhere" data-bn="যেকোনো স্থান থেকে আপনার ব্যবসা পরিচালনা করুন">Manage your business from anywhere</div>
+            </div>
+            <div class="module-toggle"><svg width="16" height="16"><use href="#i-chevron"/></svg></div>
+          </button>
+          <div class="module-body"><div class="module-body-inner">
+            <p class="lead" data-en="Fully responsive design works beautifully on mobile and tablet — check sales, approve orders, or review reports while you're on the move, no extra app required." data-bn="সম্পূর্ণ রেসপনসিভ ডিজাইন মোবাইল ও ট্যাবলেটে চমৎকারভাবে কাজ করে — চলার পথে বিক্রয় দেখুন, অর্ডার অনুমোদন করুন, বা রিপোর্ট পর্যালোচনা করুন, আলাদা কোনো অ্যাপ লাগবে না।">Fully responsive design works beautifully on mobile and tablet — check sales, approve orders, or review reports while you're on the move, no extra app required.</p>
+            <ul class="features">
+              <li data-en="Mobile-optimised responsive interface" data-bn="মোবাইল-অপ্টিমাইজড রেসপনসিভ ইন্টারফেস">Mobile-optimised responsive interface</li>
+              <li data-en="Works on Android, iOS, and tablets" data-bn="অ্যান্ড্রয়েড, iOS এবং ট্যাবলেটে কাজ করে">Works on Android, iOS, and tablets</li>
+              <li data-en="Same login, same data, anywhere" data-bn="একই লগইন, একই ডেটা, যেকোনো জায়গায়">Same login, same data, anywhere</li>
+              <li data-en="Owner dashboard for on-the-go monitoring" data-bn="চলার পথে মনিটরিংয়ের জন্য ওনার ড্যাশবোর্ড">Owner dashboard for on-the-go monitoring</li>
+              <li data-en="Offline-friendly for unstable internet" data-bn="অস্থির ইন্টারনেটের জন্য অফলাইন-ফ্রেন্ডলি">Offline-friendly for unstable internet</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============== PRICING ============== -->
+      <div class="section-title"><svg width="20" height="20" style="color:#fbbf24"><use href="#i-trophy"/></svg><h3 data-en="Investment &amp; Package" data-bn="বিনিয়োগ ও প্যাকেজ">Investment &amp; Package</h3><div class="line"></div></div>
+
+      <section id="pricing">
+        <div class="pricing">
+          <span class="pricing-eyebrow"><svg width="12" height="12"><use href="#i-star"/></svg> <span data-en="SPECIAL CLIENT OFFER" data-bn="বিশেষ ক্লায়েন্ট অফার">SPECIAL CLIENT OFFER</span></span>
+          <h3 data-en="Everything Above — One Complete Package" data-bn="উপরের সবকিছু — এক সম্পূর্ণ প্যাকেজে">Everything Above — One Complete Package</h3>
+          <p class="lead" data-en="A fully custom-built supershop ERP with all 25+ modules listed above — POS billing, barcode, expiry tracking, loyalty, accounts, reports, and more. Lifetime ownership of the software, source code included, no recurring subscription. Compare this to ready-made retail POS subscriptions that cost 5,000–15,000 BDT every single month." data-bn="সম্পূর্ণ কাস্টম-বিল্ট সুপারশপ ইআরপি, উপরের সমস্ত ২৫+ মডিউল সহ — পিওএস বিলিং, বারকোড, এক্সপায়ারি ট্র্যাকিং, লয়্যালটি, হিসাব, রিপোর্ট ও আরও অনেক কিছু। সফটওয়্যারের আজীবন মালিকানা, সোর্স কোড সহ, কোনো পুনরাবৃত্ত সাবস্ক্রিপশন নেই। তুলনা করুন রেডিমেড রিটেইল পিওএস সাবস্ক্রিপশনের সাথে যেখানে প্রতি মাসে ৫,০০০–১৫,০০০ টাকা খরচ হয়।">A fully custom-built supershop ERP with all 25+ modules listed above — POS billing, barcode, expiry tracking, loyalty, accounts, reports, and more. Lifetime ownership of the software, source code included, no recurring subscription. Compare this to ready-made retail POS subscriptions that cost 5,000–15,000 BDT every single month.</p>
+
+          <div class="price-grid">
+            <ul class="price-list">
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="25+ Integrated Modules" data-bn="২৫+ ইন্টিগ্রেটেড মডিউল">25+ Integrated Modules</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Multi-Branch Support" data-bn="মাল্টি-ব্রাঞ্চ সাপোর্ট">Multi-Branch Support</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Custom Design &amp; Branding" data-bn="কাস্টম ডিজাইন ও ব্র্যান্ডিং">Custom Design &amp; Branding</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Database Setup &amp; Migration" data-bn="ডাটাবেস সেটআপ ও মাইগ্রেশন">Database Setup &amp; Migration</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Staff Training (2 Sessions)" data-bn="স্টাফ ট্রেনিং (২টি সেশন)">Staff Training (2 Sessions)</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="3 Months Free Support" data-bn="৩ মাস ফ্রি সাপোর্ট">3 Months Free Support</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Source Code Ownership" data-bn="সোর্স কোড মালিকানা">Source Code Ownership</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+              <li><span class="check"><svg width="12" height="12"><use href="#i-check"/></svg></span><span class="label" data-en="Free Bug Fixes (Post-Launch)" data-bn="ফ্রি বাগ-ফিক্স (লঞ্চ-পরবর্তী)">Free Bug Fixes (Post-Launch)</span><span class="val" data-en="Included" data-bn="অন্তর্ভুক্ত">Included</span></li>
+            </ul>
+
+            <div class="price-box">
+              <div class="price-strike" data-en="Market Value: 250,000 BDT" data-bn="বাজার মূল্য: ২,৫০,০০০ টাকা">Market Value: 250,000 BDT</div>
+              <div class="price-amount" data-en="100,000" data-bn="১,০০,০০০">100,000</div>
+              <div class="price-currency" data-en="BDT — One-Time" data-bn="টাকা — এককালীন">BDT — One-Time</div>
+              <div class="price-note" data-en="Lifetime ownership · No monthly fees · No hidden costs" data-bn="আজীবন মালিকানা · মাসিক ফি নেই · কোনো লুকানো খরচ নেই">Lifetime ownership · No monthly fees · No hidden costs</div>
+              <button id="approveBtn" class="price-cta">
+                <svg width="16" height="16"><use href="#i-check"/></svg>
+                <span data-en="Approve &amp; Begin Project" data-bn="অনুমোদন করুন ও প্রকল্প শুরু করুন">Approve &amp; Begin Project</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <strong>SuperShop ERP</strong> <span data-en="— Custom Retail Management Proposal · Prepared for client review" data-bn="— কাস্টম রিটেইল ম্যানেজমেন্ট প্রপোজাল · ক্লায়েন্ট রিভিউয়ের জন্য প্রস্তুত">— Custom Retail Management Proposal · Prepared for client review</span><br>
+      <span data-en="Smart POS · Smart Inventory · Smart Reports — Built for modern Bangladeshi supershops · © 2026" data-bn="স্মার্ট পিওএস · স্মার্ট ইনভেন্টরি · স্মার্ট রিপোর্ট — আধুনিক বাংলাদেশী সুপারশপের জন্য তৈরি · © ২০২৬">Smart POS · Smart Inventory · Smart Reports — Built for modern Bangladeshi supershops · © 2026</span>
+    </footer>
+  </main>
+</div>
+
+<!-- ============== CONTACT MODAL ============== -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="14" height="14"><use href="#i-x"/></svg>
+      </button>
+      <div class="check-circle">
+        <svg width="32" height="32" style="color:#fff"><use href="#i-check"/></svg>
+      </div>
+      <h4 data-en="Thank You for Your Interest!" data-bn="আপনার আগ্রহের জন্য ধন্যবাদ!">Thank You for Your Interest!</h4>
+      <p data-en="Let's connect &amp; get your ERP project started today" data-bn="আসুন সংযুক্ত হই ও আজই আপনার ইআরপি প্রকল্প শুরু করি">Let's connect &amp; get your ERP project started today</p>
+    </div>
+    <div class="modal-body">
+      <a href="tel:01735927356" class="contact-card">
+        <div class="contact-icon phone"><svg width="20" height="20"><use href="#i-phone"/></svg></div>
+        <div class="contact-detail">
+          <div class="label" data-en="Mobile / WhatsApp" data-bn="মোবাইল / হোয়াটসঅ্যাপ">Mobile / WhatsApp</div>
+          <div class="value">01735 927 356</div>
+        </div>
+      </a>
+      <a href="mailto:biplab.cse.85@gmail.com" class="contact-card">
+        <div class="contact-icon mail"><svg width="20" height="20"><use href="#i-mail"/></svg></div>
+        <div class="contact-detail">
+          <div class="label" data-en="Email" data-bn="ইমেইল">Email</div>
+          <div class="value">biplab.cse.85@gmail.com</div>
+        </div>
+      </a>
+      <div class="modal-foot">
+        <span data-en="Reach out anytime — usually replies within" data-bn="যেকোনো সময় যোগাযোগ করুন — সাধারণত উত্তর পাবেন">Reach out anytime — usually replies within</span> <strong data-en="2 hours" data-bn="২ ঘন্টায়">2 hours</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== MODULES LIST MODAL ============== -->
+<div class="modal-overlay" id="modulesModal">
+  <div class="modal modules-modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-close" id="modulesModalClose" aria-label="Close">
+        <svg width="14" height="14"><use href="#i-x"/></svg>
+      </button>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="width:48px; height:48px; background:rgba(255,255,255,0.18); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="26" height="26"><use href="#i-grid"/></svg>
+        </div>
+        <div>
+          <h4 data-en="All 25+ Integrated Modules" data-bn="সকল ২৫+ ইন্টিগ্রেটেড মডিউল">All 25+ Integrated Modules</h4>
+          <p data-en="Everything you get in your SuperShop ERP package" data-bn="আপনার সুপারশপ ইআরপি প্যাকেজে যা যা পাবেন">Everything you get in your SuperShop ERP package</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Getting Started" data-bn="শুরু করুন">Getting Started</div>
+        <div class="mg-grid">
+          <a href="#login" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-lock"/></svg></div>
+            <span data-en="Secure Login &amp; Multi-Branch" data-bn="সিকিউর লগইন ও মাল্টি-ব্রাঞ্চ">Secure Login &amp; Multi-Branch</span>
+          </a>
+          <a href="#dashboard" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-grid"/></svg></div>
+            <span data-en="Smart Dashboard" data-bn="স্মার্ট ড্যাশবোর্ড">Smart Dashboard</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Sales &amp; Customer" data-bn="বিক্রয় ও গ্রাহক">Sales &amp; Customer</div>
+        <div class="mg-grid">
+          <a href="#sales" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-cart"/></svg></div>
+            <span data-en="POS &amp; Sales Module" data-bn="পিওএস ও সেলস মডিউল">POS &amp; Sales Module</span>
+          </a>
+          <a href="#sale-return" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-refresh"/></svg></div>
+            <span data-en="Sale Return" data-bn="বিক্রয় ফেরত">Sale Return</span>
+          </a>
+          <a href="#quotation" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-file"/></svg></div>
+            <span data-en="Quotation Entry" data-bn="কোটেশন এন্ট্রি">Quotation Entry</span>
+          </a>
+          <a href="#customer" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-users"/></svg></div>
+            <span data-en="Customer &amp; Loyalty" data-bn="গ্রাহক ও লয়্যালটি">Customer &amp; Loyalty</span>
+          </a>
+          <a href="#payment" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-card"/></svg></div>
+            <span data-en="Customer Payments" data-bn="গ্রাহক পেমেন্ট">Customer Payments</span>
+          </a>
+          <a href="#order" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-clipboard"/></svg></div>
+            <span data-en="Order Module" data-bn="অর্ডার মডিউল">Order Module</span>
+          </a>
+          <a href="#discount" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-tag"/></svg></div>
+            <span data-en="Discount &amp; Offer" data-bn="ছাড় ও অফার">Discount &amp; Offer</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Inventory &amp; Purchase" data-bn="ইনভেন্টরি ও ক্রয়">Inventory &amp; Purchase</div>
+        <div class="mg-grid">
+          <a href="#purchase" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-bag"/></svg></div>
+            <span data-en="Purchase Module" data-bn="ক্রয় মডিউল">Purchase Module</span>
+          </a>
+          <a href="#supplier" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-truck"/></svg></div>
+            <span data-en="Supplier Management" data-bn="সাপ্লায়ার ম্যানেজমেন্ট">Supplier Management</span>
+          </a>
+          <a href="#stock" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-package"/></svg></div>
+            <span data-en="Stock &amp; Inventory" data-bn="স্টক ও ইনভেন্টরি">Stock &amp; Inventory</span>
+          </a>
+          <a href="#barcode" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-barcode"/></svg></div>
+            <span data-en="Barcode System" data-bn="বারকোড সিস্টেম">Barcode System</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Operations" data-bn="অপারেশনস">Operations</div>
+        <div class="mg-grid">
+          <a href="#servicing" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-tools"/></svg></div>
+            <span data-en="Service &amp; Warranty" data-bn="সার্ভিস ও ওয়ারেন্টি">Service &amp; Warranty</span>
+          </a>
+          <a href="#replace" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-swap"/></svg></div>
+            <span data-en="Product Replacement" data-bn="পণ্য পরিবর্তন">Product Replacement</span>
+          </a>
+          <a href="#address" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-address"/></svg></div>
+            <span data-en="Address Book" data-bn="ঠিকানা বই">Address Book</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Finance" data-bn="অর্থ ব্যবস্থাপনা">Finance</div>
+        <div class="mg-grid">
+          <a href="#accounts" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-book"/></svg></div>
+            <span data-en="Accounts Module" data-bn="হিসাব মডিউল">Accounts Module</span>
+          </a>
+          <a href="#expense" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-receipt"/></svg></div>
+            <span data-en="Expense Management" data-bn="ব্যয় ব্যবস্থাপনা">Expense Management</span>
+          </a>
+          <a href="#bank" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-cash"/></svg></div>
+            <span data-en="Bank &amp; Cash" data-bn="ব্যাংক ও নগদ">Bank &amp; Cash</span>
+          </a>
+          <a href="#hr" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-people"/></svg></div>
+            <span data-en="HR &amp; Payroll" data-bn="এইচআর ও পেরোল">HR &amp; Payroll</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="Reports &amp; Analytics" data-bn="রিপোর্ট ও অ্যানালিটিক্স">Reports &amp; Analytics</div>
+        <div class="mg-grid">
+          <a href="#reports" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-chart"/></svg></div>
+            <span data-en="Reports Module" data-bn="রিপোর্ট মডিউল">Reports Module</span>
+          </a>
+          <a href="#analytics" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-chart"/></svg></div>
+            <span data-en="Business Analytics" data-bn="বিজনেস অ্যানালিটিক্স">Business Analytics</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mg-section">
+        <div class="mg-section-title" data-en="System &amp; Security" data-bn="সিস্টেম ও সিকিউরিটি">System &amp; Security</div>
+        <div class="mg-grid">
+          <a href="#admin" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-settings"/></svg></div>
+            <span data-en="Administration" data-bn="প্রশাসন">Administration</span>
+          </a>
+          <a href="#users" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-shield"/></svg></div>
+            <span data-en="User Access Control" data-bn="ইউজার অ্যাক্সেস কন্ট্রোল">User Access Control</span>
+          </a>
+          <a href="#sms" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-msg"/></svg></div>
+            <span data-en="SMS Notifications" data-bn="এসএমএস নোটিফিকেশন">SMS Notifications</span>
+          </a>
+          <a href="#notifications" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-bell"/></svg></div>
+            <span data-en="Notification Center" data-bn="নোটিফিকেশন সেন্টার">Notification Center</span>
+          </a>
+          <a href="#backup" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-database"/></svg></div>
+            <span data-en="Backup &amp; Security" data-bn="ব্যাকআপ ও সিকিউরিটি">Backup &amp; Security</span>
+          </a>
+          <a href="#mobile" class="mg-item" data-modal-link>
+            <div class="mg-icon"><svg width="14" height="14"><use href="#i-globe"/></svg></div>
+            <span data-en="Mobile-Ready Access" data-bn="মোবাইল-রেডি অ্যাক্সেস">Mobile-Ready Access</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============== SPECIAL OFFER POPUP ============== -->
+<div class="modal-overlay" id="offerModal">
+  <div class="modal offer-modal" role="dialog" aria-modal="true">
+    <div class="modal-head" style="position:relative;">
+      <div class="offer-badge" data-en="LIMITED TIME" data-bn="সীমিত সময়">LIMITED TIME</div>
+      <button class="modal-close" id="offerModalClose" aria-label="Close">
+        <svg width="14" height="14"><use href="#i-x"/></svg>
+      </button>
+      <div class="offer-gift">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"/>
+          <rect x="2" y="7" width="20" height="5"/>
+          <line x1="12" y1="22" x2="12" y2="7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+      </div>
+      <h4 data-en="Special Offer Just For You!" data-bn="শুধু আপনার জন্য বিশেষ অফার!">Special Offer Just For You!</h4>
+      <p class="offer-sub" data-en="A surprise gift if you book the ERP today" data-bn="আজই ইআরপি বুক করলে আপনার জন্য একটি সারপ্রাইজ গিফট">A surprise gift if you book the ERP today</p>
+    </div>
+    <div class="offer-body">
+      <div class="offer-deal">
+        <div class="offer-deal-amount" data-en="100% FREE" data-bn="১০০% ফ্রি">100% FREE</div>
+        <div class="offer-deal-label" data-en="Business Website + Domain (1 Year)" data-bn="বিজনেস ওয়েবসাইট + ডোমেইন (১ বছর)">Business Website + Domain (1 Year)</div>
+      </div>
+      <ul class="offer-perks">
+        <li>
+          <span class="perk-check"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+          <span data-en="A professional, mobile-friendly business website — built &amp; deployed for free" data-bn="একটি পেশাদার, মোবাইল-ফ্রেন্ডলি বিজনেস ওয়েবসাইট — বিনামূল্যে তৈরি ও লঞ্চ">A professional, mobile-friendly business website — built &amp; deployed for free</span>
+        </li>
+        <li>
+          <span class="perk-check"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+          <span data-en="Free .com domain &amp; hosting for the first year" data-bn="প্রথম বছরের জন্য ফ্রি .com ডোমেইন ও হোস্টিং">Free .com domain &amp; hosting for the first year</span>
+        </li>
+        <li>
+          <span class="perk-check"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+          <span data-en="Linked directly to your ERP — show products, offers, and contact" data-bn="আপনার ইআরপির সাথে সরাসরি সংযুক্ত — পণ্য, অফার ও যোগাযোগ দেখান">Linked directly to your ERP — show products, offers, and contact</span>
+        </li>
+        <li>
+          <span class="perk-check"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+          <span data-en="Available only for clients who confirm this week" data-bn="শুধুমাত্র এই সপ্তাহে কনফার্ম করা ক্লায়েন্টদের জন্য">Available only for clients who confirm this week</span>
+        </li>
+      </ul>
+      <div class="offer-cta-row">
+        <button class="offer-cta-primary" id="offerClaimBtn">
+          <svg width="16" height="16"><use href="#i-zap"/></svg>
+          <span data-en="Claim Free Offer" data-bn="ফ্রি অফার নিন">Claim Free Offer</span>
+        </button>
+        <button class="offer-cta-skip" id="offerSkipBtn" data-en="Maybe Later" data-bn="পরে হবে">Maybe Later</button>
+      </div>
+      <div class="offer-timer">
+        <span data-en="This offer is showing because you've been browsing for 2+ minutes —" data-bn="এই অফারটি দেখাচ্ছে কারণ আপনি ২+ মিনিট ধরে দেখছেন —">This offer is showing because you've been browsing for 2+ minutes —</span>
+        <strong data-en="don't miss it!" data-bn="মিস করবেন না!">don't miss it!</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Language Switcher ----------
+  const langSelect = document.getElementById('langSelect');
+  function setLang(lang) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('erp_lang', lang); } catch(e) {}
+  }
+  langSelect.addEventListener('change', e => setLang(e.target.value));
+  // Restore saved language
+  try {
+    const saved = localStorage.getItem('erp_lang');
+    if (saved && (saved === 'en' || saved === 'bn')) {
+      langSelect.value = saved;
+      setLang(saved);
+    }
+  } catch(e) {}
+
+  // ---------- Sidebar accordion ----------
+  document.querySelectorAll('.nav-group-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ---------- Module accordion ----------
+  document.querySelectorAll('.module-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ---------- Active link on scroll ----------
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('#nav a');
+
+  function setActive() {
+    let current = '';
+    const scrollY = window.pageYOffset;
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 130;
+      if (scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  window.addEventListener('load', setActive);
+
+  // ---------- Smooth scroll + auto-open target module ----------
+  navLinks.forEach(a => {
+    a.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          // Open the module if it's accordion
+          const mod = target.querySelector('.module');
+          if (mod) mod.classList.add('open');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // ---------- Contact Modal ----------
+  const modal      = document.getElementById('contactModal');
+  const approveBtn = document.getElementById('approveBtn');
+  const closeBtn   = document.getElementById('modalClose');
+
+  approveBtn.addEventListener('click', () => modal.classList.add('open'));
+  closeBtn.addEventListener('click',   () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  // ---------- Modules List Modal ----------
+  const modulesModal      = document.getElementById('modulesModal');
+  const modulesStat       = document.getElementById('modulesStat');
+  const modulesModalClose = document.getElementById('modulesModalClose');
+
+  modulesStat.addEventListener('click', () => modulesModal.classList.add('open'));
+  modulesModalClose.addEventListener('click', () => modulesModal.classList.remove('open'));
+  modulesModal.addEventListener('click', (e) => {
+    if (e.target === modulesModal) modulesModal.classList.remove('open');
+  });
+
+  // Modules grid links: close modal, then scroll & open the module accordion
+  document.querySelectorAll('[data-modal-link]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const href = this.getAttribute('href');
+      modulesModal.classList.remove('open');
+      const target = document.querySelector(href);
+      if (target) {
+        const mod = target.querySelector('.module');
+        if (mod) mod.classList.add('open');
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+      }
+    });
+  });
+
+  // ---------- Special Offer Modal (auto-show after 2 minutes) ----------
+  const offerModal     = document.getElementById('offerModal');
+  const offerClose     = document.getElementById('offerModalClose');
+  const offerSkip      = document.getElementById('offerSkipBtn');
+  const offerClaim     = document.getElementById('offerClaimBtn');
+
+  function closeOffer() { offerModal.classList.remove('open'); }
+  offerClose.addEventListener('click', closeOffer);
+  offerSkip.addEventListener('click', closeOffer);
+  offerModal.addEventListener('click', (e) => {
+    if (e.target === offerModal) closeOffer();
+  });
+  offerClaim.addEventListener('click', () => {
+    closeOffer();
+    modal.classList.add('open'); // reuse contact modal
+  });
+
+  // Show after 2 minutes (120 000ms) — only once per session
+  let offerShown = false;
+  setTimeout(() => {
+    if (offerShown) return;
+    if (modal.classList.contains('open') || modulesModal.classList.contains('open')) return;
+    offerModal.classList.add('open');
+    offerShown = true;
+  }, 120000);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal.classList.remove('open');
+      modulesModal.classList.remove('open');
+      offerModal.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
